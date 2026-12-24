@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empty Your Vessel Journal — Leo Boxem · Remember Your Future™</title>
+  <meta name="description" content="A free Winter Holidays Journal by Leo Boxem: nine questions in three steps to help you grow through the winter holidays.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leo Boxem · Remember Your Future™">
+  <meta property="og:title" content="Empty Your Vessel: How to Grow Through the Winter Holidays">
+  <meta property="og:description" content="A Winter Holidays Journal by Leo Boxem">
+  <meta property="og:image" content="https://www.leoboxem.com/empty-your-vessel-journal/images/journal-share.jpg">
+  <meta property="og:url" content="https://www.leoboxem.com/empty-your-vessel-journal">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../images/ryf-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face { font-family: 'Gistesy'; src: url('../fonts/Gistesy.ttf') format('truetype'), url('../fonts/gistesy.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red-brown: #8d4215; --dark-brown: #502a1a; --medium-brown: #6b4535;
+      --deep-gold: #9c5a12; --gold: #c39950;
+      --f-head: 'League Spartan', sans-serif; --f-body: 'Montserrat', sans-serif; --f-script: 'Gistesy', 'Corinthia', cursive;
+    }
+    body { font-family: var(--f-body); font-size: 17px; line-height: 1.75; color: var(--dark-brown); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    main { padding: 56px 24px 0; text-align: center; }
+
+    .logo { width: 150px; margin: 0 auto 44px; }
+    h1 { font-family: var(--f-head); font-weight: 600; font-size: clamp(50px, 7vw, 76px); line-height: 1; letter-spacing: -.005em; }
+    h1 .script { font-family: var(--f-script); font-weight: 400; font-size: 1.15em; line-height: 1; color: var(--red-brown); padding: 0 .08em 0 .04em; }
+    .sub { font-family: var(--f-head); font-size: clamp(20px, 2.4vw, 25px); line-height: 1.35; margin-top: 20px; }
+    .rule { width: 56px; height: 1px; background: var(--gold); margin: 34px auto; }
+    .intro { max-width: 540px; margin: 0 auto; }
+    .intro, .sub, .text { text-wrap: balance; }
+
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; max-width: 940px; margin: 72px auto 0; }
+    .choice { display: flex; flex-direction: column; align-items: center; }
+    .pages { position: relative; display: block; width: 100%; max-width: 350px; aspect-ratio: 350 / 440; margin-bottom: 38px; }
+    .pages img { position: absolute; width: 81%; border: 1px solid #efe2d3; border-radius: 2px; box-shadow: 0 14px 34px rgba(80,42,26,.13); transition: transform .4s ease; }
+    .pages .inside { right: 0; top: 0; }
+    .pages .cover { left: 0; bottom: 0; }
+    a.pages:hover .cover { transform: translate(-4px, 4px); }
+    a.pages:hover .inside { transform: translate(4px, -4px); }
+    h2 { font-family: var(--f-head); font-weight: 600; font-size: 30px; line-height: 1.15; }
+    .count { font-family: var(--f-head); font-weight: 600; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--deep-gold); margin: 6px 0 12px; }
+    .choice p.text { max-width: 330px; margin-bottom: 28px; }
+    .btn { margin-top: auto; display: inline-block; font-family: var(--f-head); font-size: 17px; font-weight: 600; letter-spacing: .04em; line-height: 1; color: #fff; background: var(--red-brown); text-decoration: none; padding: 20px 34px 17px; border-radius: 6px; transition: background .25s; }
+    .btn:hover { background: var(--dark-brown); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    footer { position: relative; margin-top: 90px; height: 330px; overflow: hidden; text-align: center; }
+    footer svg { position: absolute; left: 50%; top: 0; width: 1600px; height: 330px; transform: translateX(-50%); }
+    .foot { position: relative; padding: 112px 24px 0; font-size: 15px; color: var(--medium-brown); }
+    .foot strong { display: block; font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .04em; color: var(--deep-gold); margin-bottom: 4px; }
+    .foot a { color: var(--red-brown); text-underline-offset: 4px; text-decoration-color: var(--gold); }
+
+    @media (max-width: 720px) {
+      main { padding-top: 40px; }
+      .logo { width: 124px; margin-bottom: 34px; }
+      h1 .script { display: block; padding: .06em 0 .1em; }
+      .choices { grid-template-columns: 1fr; gap: 80px; margin-top: 56px; }
+      .pages { max-width: 300px; }
+      footer { margin-top: 70px; }
+      footer svg { width: 1000px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pages img, .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="https://www.leoboxem.com"><img class="logo" src="../images/ryf-logo-transparent-back.png" alt="Remember Your Future" width="1080" height="1080"></a>
+    <h1>Empty <span class="script">your</span> Vessel</h1>
+    <p class="sub">How to Grow Through the Winter Holidays</p>
+    <div class="rule"></div>
+    <p class="intro">Your Winter Holidays Journal comes in two versions, with the same nine questions. Choose the one that works best for you.</p>
+
+    <div class="choices">
+      <section class="choice">
+        <!-- Google Drive link of the SPACIOUS journal (used twice) -->
+        <a class="pages" href="https://drive.google.com/file/d/1uKWeFwRpn7WJ_Araguo313wa4Oj9Lxul/view?usp=sharing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="inside" src="/empty-your-vessel-journal/images/journal-spacious-inside.jpg" alt="" width="952" height="1347">
+          <img class="cover" src="/empty-your-vessel-journal/images/journal-cover.jpg" alt="" width="952" height="1347">
+        </a>
+        <h2>Spacious</h2>
+        <p class="count">22 pages</p>
+        <p class="text">Choose this one if you love space to write. Every question has its own page.</p>
+        <a class="btn" href="https://drive.google.com/file/d/1uKWeFwRpn7WJ_Araguo313wa4Oj9Lxul/view?usp=sharing" target="_blank" rel="noopener">Open the spacious journal</a>
+      </section>
+
+      <section class="choice">
+        <!-- Google Drive link of the COMPACT journal (used twice) -->
+        <a class="pages" href="https://drive.google.com/file/d/1pFqaAQ74blaWBi1mZzxvkcMt8mPsn3fH/view?usp=drive_link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="inside" src="/empty-your-vessel-journal/images/journal-compact-inside.jpg" alt="" width="952" height="1347">
+          <img class="cover" src="/empty-your-vessel-journal/images/journal-cover.jpg" alt="" width="952" height="1347">
+        </a>
+        <h2>Compact</h2>
+        <p class="count">10 pages</p>
+        <p class="text">Choose this one if you want to print it easily. Three questions share a page.</p>
+        <a class="btn" href="https://drive.google.com/file/d/1pFqaAQ74blaWBi1mZzxvkcMt8mPsn3fH/view?usp=drive_link" target="_blank" rel="noopener">Open the compact journal</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <svg viewBox="0 0 1600 330" fill="none" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9c5a12"/><stop offset=".4" stop-color="#c39950"/><stop offset=".7" stop-color="#d9bf74"/><stop offset="1" stop-color="#a8701c"/></linearGradient></defs>
+      <circle cx="800" cy="1014" r="1000" stroke="url(#g)" stroke-width="1.6"/>
+      <circle cx="800" cy="1014" r="978" stroke="url(#g)" stroke-width=".8"/>
+      <circle cx="800" cy="14" r="11" fill="#fff" stroke="url(#g)" stroke-width="1.6"/>
+      <circle cx="800" cy="14" r="4" fill="#c39950"/>
+    </svg>
+    <div class="foot">
+      <strong>Remember Your Future™</strong>
+      Leo Boxem · Mallorca, Spain<br>
+      © 2026 Leontine Boxem · <a href="mailto:leo@leoboxem.com">Contact</a> · <a href="https://www.leoboxem.com">leoboxem.com</a>
+    </div>
+  </footer>
+</body>
+</html>
