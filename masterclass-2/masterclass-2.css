@@ -1,0 +1,68 @@
+/* Version 3: a short landing page on one centre line. Colours and fonts: /brand/ryf-v1.css */
+body { font-size: 20px; line-height: 1.65; text-align: center; overflow-x: hidden; }
+p { text-wrap: balance; }
+h1, h2, h3 { font-family: var(--f-serif); font-weight: 600; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 4vw, 50px); }
+section, header { padding: clamp(84px, 9vw, 128px) 28px; }
+.col { max-width: 720px; margin: 0 auto; }
+.col > * + p { margin-top: 1.1em; }
+
+.first { padding-top: 34px; padding-bottom: 0; }
+.first .logo { width: 92px; margin: 0 auto 8px; }
+.first .name { font-family: var(--f-serif); font-weight: 600; font-size: 25px; color: var(--champagne-gold); }
+.first h1 { max-width: 1100px; margin: 34px auto 24px; font-size: clamp(35px, 3.8vw, 54px); line-height: 1.14; }
+.first h1 span { display: block; text-wrap: balance; }
+.first .sub { max-width: 700px; margin: 0 auto; }
+.first .dates { font-family: var(--f-bold); font-weight: 600; line-height: 1.4; margin: 24px 0 30px; }
+.first .dates span { display: block; }
+.first .dates span + span { font-weight: 400; margin-top: 4px; }
+
+/* The arch: photo with Leo's gold half circle, standing on the next section */
+.arch { position: relative; background: linear-gradient(var(--deep-espresso) 62%, var(--light-pink) 62%); padding: 84px 28px 0; }
+.arch div { position: relative; width: min(760px, 100%); margin: 0 auto; }
+.arch img { width: 100%; aspect-ratio: 1080 / 900; object-fit: cover; object-position: 50% 100%; border-radius: 50vw 50vw 0 0; }
+.arch div::before { content: ''; position: absolute; inset: -22px -22px 0; border: 1.3px solid var(--champagne-gold); border-bottom: 0; border-radius: 50vw 50vw 0 0; -webkit-mask-image: linear-gradient(#000 45%, transparent 62%); mask-image: linear-gradient(#000 45%, transparent 62%); }
+
+.knows .script { display: block; font-size: 70px; color: var(--dark-earth); margin-top: 10px; }
+.turn h2 + p { margin-top: 32px; }
+.turn .own { font-family: var(--f-serif); font-weight: 600; font-size: 32px; line-height: 1.25; color: var(--champagne-gold); }
+
+.three { max-width: 1240px; margin: clamp(48px, 5vw, 72px) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.three article { padding: 52px 34px 56px; }
+.three article + article { border-left: 1px solid var(--soft-taupe); }
+.three article.vip { background: var(--deep-espresso); color: var(--light-pink); --line: var(--champagne-gold); border: 0; }
+.three .geo { width: 84px; margin: 0 auto 26px; }
+.three .when, .three .cost { font-family: var(--f-bold); font-weight: 600; line-height: 1.4; color: var(--dark-earth); }
+.three .vip .when, .three .vip .cost { color: var(--champagne-gold); }
+.three h3 { font-size: 40px; margin: 6px 0 16px; }
+.three .cost { margin-top: 22px; }
+.three .btn { margin-top: 18px; }
+
+.take { list-style: none; max-width: 720px; margin: 44px auto 0; }
+.take li { font-family: var(--f-serif); font-weight: 600; font-size: 29px; line-height: 1.3; padding: 30px 0; border-top: 1px solid var(--antique-gold); text-wrap: balance; }
+.take li:last-child { border-bottom: 1px solid var(--antique-gold); }
+.end .btn { margin-top: 42px; font-size: 20px; }
+.foot { position: relative; padding: 96px var(--side) 56px; text-align: center; font-size: 15px; overflow: hidden; }
+.foot svg { position: absolute; left: 50%; top: 22px; width: 1600px; max-width: none; transform: translateX(-50%); }
+.foot > :not(svg) { position: relative; }
+.foot strong { display: block; font-family: var(--f-bold); font-weight: 600; font-size: 19px; color: var(--champagne-gold); }
+.foot a { text-decoration-color: var(--champagne-gold); text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  body { font-size: 18.5px; line-height: 1.6; }
+  section, header { padding: 80px 24px; }
+  .first { padding-top: 18px; }
+  .first .logo { width: 68px; margin-bottom: 2px; }
+  .first .name { font-size: 21px; }
+  .first h1 { margin: 20px auto 16px; }
+  .first .sub { font-size: 17px; line-height: 1.55; }
+  .first .dates { font-size: 17px; margin: 18px 0 22px; }
+  .arch { padding-top: 64px; }
+  .arch div::before { inset: -12px -12px 0; }
+  .knows .script { font-size: 56px; }
+  .three { grid-template-columns: 1fr; max-width: 520px; }
+  .three article { padding: 44px 12px 48px; }
+  .three article + article { border-left: 0; border-top: 1px solid var(--soft-taupe); }
+  .three article.vip { padding: 52px 26px 56px; }
+  .take li { font-size: 25px; }
+}
