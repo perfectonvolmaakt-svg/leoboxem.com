@@ -1,0 +1,87 @@
+/* ==================================================================
+   REMEMBER YOUR FUTURE™  ·  VISUAL IDENTITY V1 (working direction, December 2026)
+   The one shared brand file. Change a colour or font here and every page
+   that uses this file follows. Pages must use these names, not loose hex codes.
+================================================================== */
+@font-face {
+  font-family: 'Gistesy';
+  /* the file is called Gistesy.ttf online and gistesy.ttf on Leo's computer */
+  src: url('/fonts/Gistesy.ttf') format('truetype'), url('/fonts/gistesy.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  /* Foundation */
+  --light-pink:     #FDF7F5;  /* primary background */
+  --blush-stone:    #E7D5CB;  /* main brand colour */
+  --earth-taupe:    #927766;
+  --terracotta:     #B87960;
+  --deep-espresso:  #382820;  /* primary dark, body text */
+  --soft-taupe:     #D8C5B5;
+
+  /* Gold signature */
+  --champagne-gold: #D5B778;  /* lines; text only on dark */
+  --antique-gold:   #A8793E;  /* lines on light backgrounds */
+
+  /* WTFU accents: never all three together. Buttons use burnt red-orange. */
+  --wtfu-yellow:    #EDC703;
+  --wtfu-red:       #CE4121;
+  --wtfu-orange:    #FF751F;
+
+  /* Extra nuances */
+  --warm-ivory:     #F7F2EB;
+  --pink-taupe:     #E1C6B7;
+  --dark-earth:     #8D4215;
+  --white:          #FFFFFF;
+
+  /* Typography */
+  --f-bold:   'League Spartan', sans-serif;
+  --f-serif:  'Cormorant Garamond', Georgia, serif;
+  --f-body:   'Montserrat', sans-serif;
+  --f-script: 'Gistesy', 'Corinthia', cursive;
+
+  /* Roles: the one place to try another accent */
+  --accent:   var(--wtfu-red);
+  --line:     var(--antique-gold);
+
+  --wide: 1240px;
+  --side: clamp(24px, 5vw, 72px);
+  --air:  clamp(88px, 11vw, 168px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--f-body); font-size: 17px; line-height: 1.8; color: var(--deep-espresso); background: var(--light-pink); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+p { text-wrap: pretty; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--champagne-gold); outline-offset: 5px; }
+
+/* ---------- Text ---------- */
+.label   { font-family: var(--f-bold); font-weight: 600; font-size: 14px; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: var(--dark-earth); }
+.serif   { font-family: var(--f-serif); font-weight: 600; font-size: clamp(38px, 5vw, 66px); line-height: 1.06; letter-spacing: -.012em; text-wrap: balance; }
+.bold    { font-family: var(--f-bold); font-weight: 700; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.lead    { font-family: var(--f-serif); font-weight: 600; font-size: clamp(25px, 2.5vw, 33px); line-height: 1.3; text-wrap: pretty; }
+.script  { font-family: var(--f-script); font-weight: 400; line-height: 1.1; text-transform: lowercase; }
+.flow > * + * { margin-top: 1.35em; }
+
+/* ---------- Button ---------- */
+.btn { display: inline-block; font-family: var(--f-bold); font-weight: 600; font-size: 18px; line-height: 1.2; text-align: center; text-decoration: none; color: var(--white); background: var(--accent); padding: 21px 38px 18px; border-radius: 3px; transition: background .25s; }
+.btn:hover { background: var(--dark-earth); }
+
+/* ---------- Colour worlds ---------- */
+.on-espresso { background: var(--deep-espresso); color: var(--light-pink); --line: var(--champagne-gold); }
+.on-earth    { background: var(--dark-earth);    color: var(--light-pink); --line: var(--champagne-gold); }
+.on-espresso .label, .on-earth .label { color: var(--champagne-gold); }
+.on-blush    { background: var(--blush-stone); }
+.on-ivory    { background: var(--warm-ivory); }
+
+/* ---------- Gold line work ---------- */
+.geo { fill: none; stroke: var(--line); stroke-width: 1.3; overflow: visible; }
+.geo .dot { fill: var(--line); stroke: none; }
+.geo .dash { stroke-dasharray: 3 6; }
+.geo * { vector-effect: non-scaling-stroke; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
