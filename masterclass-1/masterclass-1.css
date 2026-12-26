@@ -1,0 +1,43 @@
+/* Version 2 of the masterclass page: one calm column.
+   Colours and fonts: /brand/ryf-v1.css. First screen: /masterclass/masterclass.css */
+:root { --text: 21px; --title: 46px; --day: 38px; --lead: 28px; }
+
+.calm { position: relative; padding: clamp(84px, 9vw, 132px) 28px; text-align: center; font-size: var(--text); line-height: 1.7; }
+.calm + .calm:not(.tone) { padding-top: 0; }
+.tone + .calm:not(.tone) { padding-top: clamp(84px, 9vw, 132px) !important; }
+.col { max-width: 700px; margin: 0 auto; }
+.calm p { text-wrap: balance; }
+.col > * + p { margin-top: 1.15em; }
+
+/* Every section opens the same way: gold mark, clear title */
+.mark { width: 46px; margin: 0 auto 26px; }
+.calm h2 { font-family: var(--f-serif); font-weight: 600; font-size: var(--title); line-height: 1.12; text-wrap: balance; }
+.calm h2 + p { margin-top: 28px; }
+.calm .lead { font-size: var(--lead); line-height: 1.35; text-wrap: balance; }
+.calm p + .lead, .calm .lead + p { margin-top: 1.2em; }
+.calm .lead + p { margin-top: 1em; }
+.calm .script { font-size: 68px; color: var(--dark-earth); }
+.calm p + .script { margin-top: .3em; }
+
+.picture { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+.picture img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* The three days */
+.dayblock { margin-top: 76px; }
+.dayblock .geo { width: 74px; margin: 0 auto 22px; }
+.dayblock .when { font-family: var(--f-bold); font-weight: 600; font-size: 19px; line-height: 1.45; color: var(--dark-earth); }
+.dayblock h3 { font-family: var(--f-serif); font-weight: 600; font-size: var(--day); line-height: 1.15; margin-top: 8px; }
+.dayblock .theme { font-family: var(--f-serif); font-weight: 600; font-size: 25px; line-height: 1.3; margin-top: 6px; text-wrap: balance; }
+.dayblock p:not(.when):not(.theme) { margin-top: 1.1em; }
+.pre { white-space: pre-line; }
+
+.calm .btn { margin-top: 44px; font-size: 20px; }
+.end .last { margin-top: 48px; color: var(--champagne-gold); }
+
+@media (max-width: 900px) {
+  :root { --text: 19px; --title: 38px; --day: 33px; --lead: 25px; }
+  .calm { line-height: 1.62; }
+  .calm .script { font-size: 54px; }
+  .dayblock .theme { font-size: 23px; }
+  .picture { padding: 0; }
+}
