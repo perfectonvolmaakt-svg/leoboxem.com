@@ -1,0 +1,73 @@
+/* Version 4: editorial, wide earth bands and crisp photos. Colours and fonts: /brand/ryf-v1.css */
+:root { --gutter: clamp(24px, 6vw, 96px); }
+body { font-size: 20px; line-height: 1.65; background: var(--warm-ivory); }
+h1, h2, h3, .lead, li { font-family: var(--f-serif); font-weight: 600; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.07; letter-spacing: -.012em; }
+h2 { font-size: clamp(38px, 4.3vw, 60px); }
+.btn { background: var(--champagne-gold); color: var(--deep-espresso); font-size: 19px; }
+.btn:hover { background: var(--light-pink); }
+
+.open { display: grid; grid-template-columns: 54fr 46fr; min-height: min(100svh, 900px); }
+.words { padding: 30px var(--gutter) 64px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 18px; font-family: var(--f-serif); font-weight: 600; font-size: 23px; }
+.brand img { width: 78px; }
+.promise { margin: auto 0; padding-top: 36px; }
+h1 { font-size: clamp(36px, 4.2vw, 62px); }
+h1 span, h1 em { display: block; }
+h1 em { color: var(--champagne-gold); margin-top: .18em; }
+.promise > p { max-width: 580px; margin-top: 26px; font-size: 19px; line-height: 1.6; }
+.promise > .dates { font-family: var(--f-bold); font-weight: 600; line-height: 1.4; margin-bottom: 30px; }
+.dates span { display: block; }
+.dates span + span { font-weight: 400; margin-top: 4px; }
+.leo { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 56% 50%; }
+.open { grid-template-rows: minmax(0, 1fr); max-height: 1000px; }
+
+.pair { max-width: 1320px; margin: 0 auto; padding: clamp(88px, 10vw, 148px) var(--gutter); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 7vw, 104px); }
+.pair p + p { margin-top: 1.1em; }
+.pair .lead { font-size: 30px; line-height: 1.3; color: var(--dark-earth); margin-top: 1em; }
+.pair ul { list-style: none; }
+.pair li { font-size: 29px; line-height: 1.3; padding: 28px 0; border-top: 1px solid var(--antique-gold); }
+.pair li:last-child { border-bottom: 1px solid var(--antique-gold); }
+
+.wide { min-height: 660px; padding: 110px var(--gutter); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--light-pink);
+  background: linear-gradient(rgba(56,40,32,.66), rgba(56,40,32,.74)), var(--photo) center / cover var(--deep-espresso); }
+.wide h2 { max-width: 960px; font-size: clamp(40px, 5.2vw, 74px); }
+.wide p { max-width: 660px; margin-top: 28px; text-wrap: balance; }
+.wide .script { font-size: 60px; color: var(--champagne-gold); }
+.wide .btn { margin-top: 40px; }
+
+.days { padding: clamp(88px, 9vw, 132px) var(--gutter); }
+.days h2 { text-align: center; }
+.three { max-width: 1240px; margin: 60px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px); }
+.three img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.when { font-family: var(--f-bold); font-weight: 600; line-height: 1.4; color: var(--dark-earth); margin-top: 26px; }
+.three h3 { font-size: 42px; margin: 4px 0 14px; }
+.three .btn { margin-top: 18px; }
+
+@media (max-width: 900px) {
+  body { font-size: 18.5px; line-height: 1.6; }
+  .open { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; max-height: none; }
+  .words { padding: 0 24px 52px; }
+  .brand { justify-content: space-between; padding: 10px 0; font-size: 19px; }
+  .brand img { width: 56px; }
+  .leo { grid-row: 1; margin-top: 76px; height: min(56vw, 34svh); object-position: 50% 14%; }
+  .words { grid-row: 2; }
+  .brand { position: absolute; top: 0; left: 24px; right: 24px; }
+  .promise { padding-top: 20px; }
+  h1 { font-size: clamp(32px, 8.8vw, 54px); }
+  .promise > p { font-size: 16.5px; line-height: 1.5; margin-top: 14px; }
+  .promise > .dates { margin-bottom: 18px; text-wrap: balance; }
+  .pair { grid-template-columns: 1fr; gap: 28px; padding: 80px 24px; }
+  .pair .lead, .pair li { font-size: 25px; }
+  .wide { min-height: 0; padding: 104px 24px; }
+  .wide .script { font-size: 46px; }
+  .days { padding: 80px 24px; }
+  .three { grid-template-columns: 1fr; gap: 60px; margin-top: 40px; }
+  .three img { aspect-ratio: 1; }
+}
+
+.foot { position: relative; padding: 96px var(--side) 56px; text-align: center; font-size: 15px; overflow: hidden; }
+.foot svg { position: absolute; left: 50%; top: 22px; width: 1600px; max-width: none; transform: translateX(-50%); }
+.foot > :not(svg) { position: relative; }
+.foot strong { display: block; font-family: var(--f-bold); font-weight: 600; font-size: 19px; color: var(--champagne-gold); }
+.foot a { text-decoration-color: var(--champagne-gold); text-underline-offset: 4px; }
