@@ -34,7 +34,23 @@
 .calm .btn { margin-top: 44px; font-size: 20px; }
 .end .last { margin-top: 48px; color: var(--champagne-gold); }
 
+/* Friday, the VIP room */
+.room .dayblock { margin-top: 0; }
+.room .dayblock .geo { width: 104px; }
+.room .dayblock .when { color: var(--champagne-gold); }
+.room .dayblock h3 { font-size: var(--title); }
+.room .dayblock .vip-line { font-family: var(--f-bold); font-weight: 600; font-size: 19px; color: var(--champagne-gold); margin-top: 40px; }
+.room .btn { margin-top: 22px; }
+
+/* First screen: the two date lines */
+.hero h1 { margin-top: 0; }
+.hero .sub { text-wrap: balance; }
+.hero .dates { margin-bottom: 30px; }
+.hero .dates span { display: block; }
+.hero .dates span + span { font-weight: 400; margin-top: 6px; }
+
 @media (max-width: 900px) {
+  .hero .dates { margin-bottom: 20px; }
   :root { --text: 19px; --title: 38px; --day: 33px; --lead: 25px; }
   .calm { line-height: 1.62; }
   .calm .script { font-size: 54px; }

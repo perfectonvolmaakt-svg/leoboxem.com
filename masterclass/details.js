@@ -16,6 +16,11 @@ window.MASTERCLASS = {
   priceNote:     "Monday and Wednesday are free. Friday is a VIP upgrade for €47.",
   fridayLabel:   "VIP upgrade €47",
 
+  /* The same facts, as worded on /masterclass-1 */
+  freeDays:      "Monday 11 and Wednesday 13 January · Free live masterclass",
+  vipDay:        "Friday 15 January · Optional VIP workshop, €47",
+  vipLabel:      "VIP upgrade · €47",
+
   /* The link behind both buttons, starting with https:// */
   registrationLink: "https://leoboxem.circle.so/forms/1e109c54",
 
