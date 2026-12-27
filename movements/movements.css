@@ -23,5 +23,6 @@ nav { position: fixed; z-index: 5; left: 50%; bottom: 14px; transform: translate
 nav button:hover, form button:hover { color: var(--champagne-gold); }
 :focus-visible { outline: 2px solid var(--champagne-gold); outline-offset: 2px; }
 .count { font: 600 16px/1 var(--f-bold); padding: 2px 6px 0; white-space: nowrap; }
-.bare nav, .bare .note { display: none; }
+.bare nav, .bare .note, .bare form { display: none; }
+.bare { cursor: none; }
 @media (max-width: 600px) { .words { bottom: 78px; } .note { font-size: 15px; margin-top: 8px; } nav .big { display: none; } nav button { font-size: 16px; padding-inline: 11px; } }
