@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Changing words, Remember Your Future™</title>
+  <meta name="description" content="A test of a first screen with a heading that changes.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/ryf-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/masterclass-5/masterclass-5.css">
+  <link rel="stylesheet" href="/changing-words/changing-words.css">
+</head>
+<body>
+  <svg class="sky" aria-hidden="true"></svg>
+  <main class="hero" data-scene="hero">
+    <picture>
+      <source media="(max-width: 60rem)" srcset="/masterclass-5/images/leo-tall.jpg" width="1200" height="3500">
+      <img class="cover" src="/masterclass-5/images/leo-wide.jpg" alt="Leo Boxem looking straight at you, the wind in her hair" width="2300" height="1150" fetchpriority="high">
+    </picture>    <div class="in">
+      <p class="name">LifeWorks Masterclass</p>
+      <h1><span class="stays">The new era</span> <span class="changes" aria-hidden="true"></span><span class="hide"></span></h1>
+      <p class="say">Your life’s work is not a someday project.</p>
+      <a class="go" href="/movements">See the ten movements</a>
+    </div>
+  </main>
+  <div class="choose" role="group" aria-label="How the words change">
+    <button type="button" data-way="type" aria-pressed="true">Typewriter</button>
+    <button type="button" data-way="write" aria-pressed="false">Handwriting</button>
+    <button type="button" data-way="rise" aria-pressed="false">Gentle</button>
+    <button type="button" class="pause">Pause</button>
+  </div>
+  <script>
+    /* Change the sentences here. "The new era" stays, the rest changes. */
+    window.CHANGES = [
+      'requires new things from you.',
+      'holds new options for you.',
+      'makes you become her.'
+    ];
+  </script>
+  <script src="/movements/pen.js"></script>
+  <script src="/movements/write.js"></script>
+  <script src="/changing-words/changing-words.js"></script>
+  <script src="/masterclass-5/masterclass-5.js"></script>
+</body>
+</html>

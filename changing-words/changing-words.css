@@ -1,0 +1,17 @@
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero h1 span.stays { display: block; }
+.changes { display: block; position: relative; height: 2.12em; color: var(--wtfu-red); }
+.changes.pen { height: 2.75em; }
+.changes canvas { position: absolute; left: 0; top: 0; }
+.caret { display: inline-block; width: .07em; height: .8em; margin-left: .06em; vertical-align: -.06em; background: var(--deep-espresso); }
+.caret.wait { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.soft { display: block; transition: opacity .7s, transform .7s cubic-bezier(.16, 1, .3, 1); }
+.soft.off { opacity: 0; transform: translateY(.3em); }
+.hero .in > .say { margin-bottom: 30px; }
+.choose { position: fixed; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; padding: 5px; border-radius: 5px; background: var(--deep-espresso); }
+.choose button { padding: 12px 14px 9px; border: 0; border-radius: 3px; background: none; color: var(--light-pink); font: 600 17px/1.2 var(--f-bold); cursor: pointer; white-space: nowrap; }
+.choose button[aria-pressed=true] { background: var(--champagne-gold); color: var(--deep-espresso); }
+.choose button:focus-visible { outline: 2px solid var(--champagne-gold); outline-offset: 2px; }
+@media (max-width: 480px) { .choose button { font-size: 15px; padding-inline: 10px; } }
+@media (prefers-reduced-motion: reduce) { .caret.wait { animation: none; } .soft { transition: none; } }
