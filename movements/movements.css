@@ -26,3 +26,8 @@ nav button:hover, form button:hover { color: var(--champagne-gold); }
 .bare nav, .bare .note, .bare form { display: none; }
 .bare { cursor: none; }
 @media (max-width: 600px) { .words { bottom: 78px; } .note { font-size: 15px; margin-top: 8px; } nav .big { display: none; } nav button { font-size: 16px; padding-inline: 11px; } }
+.filming { position: fixed; z-index: 9; left: 16px; right: 16px; top: 16px; padding: 14px; border-radius: 5px; background: var(--champagne-gold); color: var(--deep-espresso); font-size: 17px; text-align: center; }
+/* a page with one image, made to send to someone: only the image, its sentence and "Play again" */
+.gift .words { bottom: 104px; }
+.gift nav { box-shadow: none; background: transparent; }
+.gift .light ~ nav, .gift.on-light nav button { color: var(--deep-espresso); }

@@ -13,7 +13,9 @@
   var ring = function (c, x, y, r, col, lw) { c.strokeStyle = col; c.lineWidth = lw || 1.6; c.beginPath(); c.arc(x, y, max(0, r), 0, TAU); c.stroke(); };
   var seg = function (c, a, b, t) { if (t <= 0) return; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(mix(a[0], b[0], t), mix(a[1], b[1], t)); c.stroke(); };
   var word = function (c, s, x, y, size, col, al, font) { c.font = (font || "600 " + size + "px 'League Spartan'"); c.fillStyle = col; c.textAlign = al || 'center'; c.fillText(s, x, y); };
-  var S = {};
+  var S = {}, cur = null; /* cur = the slide that is being drawn */
+  /* every slide can bring its own words: data-words="one|two|three" */
+  var own = function (name, usual) { return cur && cur.dataset[name] ? cur.dataset[name].split('|') : usual; };
 
   /* 1. Three dots become a triangle, and day four multiplies it */
   S.multiply = { end: 13, draw: function (c, w, h, t) {
@@ -34,7 +36,7 @@
     if (t > 6.4) { c.fillStyle = fade(GOLD, .34 * (1 - E(t, 6.4, 8.4)) + .1); c.beginPath(); c.moveTo(P[0][0], P[0][1]); c.lineTo(P[1][0], P[1][1]); c.lineTo(0, -R); c.closePath(); c.fill(); }
     seg(c, P[0], P[1], a[0]); seg(c, P[1], P[2], a[1]); seg(c, P[2], P[0], a[2]);
     var lit = [E(t, 1.4, 2), E(t, 3.3, 3.8), E(t, 4.7, 5.2)], come = E(t, 0, 2);
-    ['Why', 'Who', 'What'].forEach(function (n, k) {
+    own('words', ['Why', 'Who', 'What']).slice(0, 3).forEach(function (n, k) {
       var x = mix((rnd(k + 3) - .5) * w, P[k][0], come), y = mix((rnd(k + 9) - .5) * h * .7, P[k][1], come);
       c.globalAlpha = come; ring(c, x, y, 14, GOLD, 1.8 / z); dot(c, x, y, 7 * lit[k], GOLD);
       c.globalAlpha = lit[k] * (1 - E(t, 7.4, 8.2)); word(c, n, x, y + (k === 2 ? -28 : 46), 26, PINK);
@@ -105,11 +107,11 @@
   } };
 
   /* 5. Handwriting */
-  var pen = null;
-  S.write = { end: 7, set: function (s) { pen = new Writer(s); }, draw: function (c, w, h, t) {
-    if (!pen) pen = new Writer('this is my time.');
+  var pen = null, typed = null;
+  S.write = { end: 7, set: function (s) { typed = s; }, draw: function (c, w, h, t) {
+    var text = typed || own('say', ['this is my time.'])[0]; if (!pen || pen.text !== text) pen = new Writer(text);
     var one = pen.ink(1), size = min(h * .42, w * .84 / (one.right - one.left)), dur = max(2.2, pen.length * .42); S.write.end = dur + 1;
-    pen.draw(c, w / 2 - (one.left + one.right) / 2 * size, h * .42 + size * .12, size, '#FFFFFF', cl((t - .4) / dur));
+    pen.draw(c, w / 2 - (one.left + one.right) / 2 * size, h * .42 + size * .12, size, cur && /light|ivory|blush/.test(cur.className) ? DARK : '#FFFFFF', cl((t - .4) / dur));
   } };
 
   /* 6. Words turning in circles */
@@ -117,12 +119,12 @@
   S.words = { end: 8, draw: function (c, w, h, t) {
     var R = min(w * .47, h * .345), i, j; c.save(); c.translate(w / 2, h * .37); c.textAlign = 'center';
     for (i = 0; i < 4; i++) {
-      var r = R * (1 - i * .21), s = RINGS[i], size = R * [.088, .078, .07, .066][i], u = E(t, .3 + i * .8, 2.6 + i * .8); if (u <= 0) continue;
+      var r = R * (1 - i * .21), s = own('rings', RINGS)[i % own('rings', RINGS).length].replace(/[\s•]*$/, '') + '  •  ', size = R * [.088, .078, .07, .066][i], u = E(t, .3 + i * .8, 2.6 + i * .8); if (u <= 0) continue;
       c.font = (i % 2 ? '500 ' : '700 ') + size + "px " + (i % 2 ? 'Montserrat' : "'League Spartan'"); c.fillStyle = [DARK, EARTH, DEEP, DARK][i];
       var one = c.measureText(s).width, n = max(1, Math.round(TAU * r / one)), fit = cl(TAU * r / (one * n) / 1.35) * 1.35; c.font = c.font.replace(/[\d.]+px/, size * fit + 'px'); var all = c.measureText(s).width * n, a = (i % 2 ? -1 : 1) * (t * .07 + (1 - u) * 1.6) - Math.PI / 2, line = ''; for (j = 0; j < n; j++) line += s;
       for (j = 0; j < line.length; j++) { var cw = c.measureText(line[j]).width / all * TAU; a += cw / 2; c.globalAlpha = cl(u * 1.6 * line.length - j) ; c.save(); c.rotate(a + Math.PI / 2); c.fillText(line[j], 0, -r); c.restore(); a += cw / 2; }
     }
-    c.globalAlpha = E(t, 3.6, 5); c.font = R * .34 + 'px Gistesy'; c.fillStyle = EARTH; c.fillText('she', 0, R * .08); c.restore(); c.globalAlpha = 1;
+    c.globalAlpha = E(t, 3.6, 5); c.font = R * .34 + 'px Gistesy'; c.fillStyle = EARTH; c.fillText(own('center', ['she'])[0], 0, R * .08); c.restore(); c.globalAlpha = 1;
   } };
 
   /* 7. Four doors */
@@ -186,7 +188,7 @@
       var v0 = .3 + .58 * Math.pow(rnd(i), .8), u0 = (rnd(i + 300) - .5) * 1.7, a = E(t, .8 + rnd(i) * 1.2, 1.8 + rnd(i) * 1.2), go = E(t, 3.4 + (v0 - .3) * 3.4 + rnd(i + 9) * .6, 6.4 + (v0 - .3) * 3.4 + rnd(i + 9) * .6);
       var vv = v0 - go * (v0 + .32 + rnd(i + 60) * .2), squeeze = vv > .02 ? wide(vv) : .12 + (.02 - vv) * (.6 + rnd(i)), x = x0 + u0 * squeeze * H * .86 + sin(t * 1.3 + i) * 3, yy = y0 + vv * H + cos(t * 1.1 + i) * 3;
       c.globalAlpha = a * (1 - E(go, .74, 1)) * .8; if (c.globalAlpha <= .01) continue;
-      if (i < HEAVY.length) word(c, HEAVY[i], x0 + (x - x0) * .55, yy, max(15, H * .036), BLUSH, 'center', '500 ' + max(15, H * .036) + 'px Montserrat'); else dot(c, x, yy, 2 + rnd(i + 5) * 4, TAUPE);
+      var heavy = own('words', HEAVY); if (i < heavy.length) word(c, heavy[i], x0 + (x - x0) * .55, yy, max(15, H * .036), BLUSH, 'center', '500 ' + max(15, H * .036) + 'px Montserrat'); else dot(c, x, yy, 2 + rnd(i + 5) * 4, TAUPE);
     }
     /* gold comes in from above */
     var fill = E(t, 9, 14.6), level = mix(.93, .1, fill); c.globalAlpha = 1;
@@ -227,28 +229,47 @@
     var a = E(t, 2.6, 4), b = E(t, 3.2, 4.8), beat = 1 + .025 * sin(t * 1.6);
     c.lineWidth = 1.8; c.strokeStyle = PINK; c.beginPath(); c.arc(x0, y0, .2 * H * beat, -Math.PI / 2, -Math.PI / 2 + TAU * a); c.stroke();
     c.strokeStyle = GOLD; c.beginPath(); c.arc(x0, y0, .41 * H * (2 - beat), -Math.PI / 2, -Math.PI / 2 - TAU * b, true); c.stroke();
-    if (!S.master.you) S.master.you = new Writer('you'); S.master.you.draw(c, x0 + .225 * H, y0 + .03 * H, H * .14, PINK, cl((t - 3.6) / 1.4)); c.globalAlpha = 1;
+    var name = own('center', ['you'])[0]; if (!S.master.you || S.master.you.text !== name) S.master.you = new Writer(name); S.master.you.draw(c, x0 + .225 * H, y0 + .03 * H, H * .14, PINK, cl((t - 3.6) / 1.4)); c.globalAlpha = 1;
   } };
 
+  /* New movements for one page: window.MORE = function (k) { return { name: { end: 9, draw: function (c, w, h, t) {} } }; } */
+  if (window.MORE) Object.assign(S, window.MORE({ cl: cl, mix: mix, E: E, rnd: rnd, fade: fade, tint: tint, dot: dot, ring: ring, seg: seg, word: word, own: own, TAU: TAU, GOLD: GOLD, DEEP: DEEP, DARK: DARK, EARTH: EARTH, TERRA: TERRA, BLUSH: BLUSH, PINK: PINK, TAUPE: TAUPE, IVORY: IVORY }));
+
   /* ---------- playing them ---------- */
+  var one = function (q) { return document.querySelector(q); }, on = function (q, f) { if (one(q)) one(q).onclick = f; }, moveOf = function (i) { return S[slides[i].dataset.move || slides[i].id]; };
   var slides = [].slice.call(document.querySelectorAll('.slide')), now = -1, start = 0, raf = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches, calm = still;
   function paint(i, t) {
     var cv = slides[i].querySelector('canvas'), w = cv.clientWidth, h = cv.clientHeight, k = min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); }
-    var c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h); c.globalAlpha = 1; S[slides[i].id].draw(c, w, h, t);
+    var c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h); c.globalAlpha = 1; cur = slides[i]; moveOf(i).draw(c, w, h, t);
   }
-  function loop(ms) { raf = 0; if (now < 0 || document.hidden) return; if (!start) start = ms; paint(now, calm ? S[slides[now].id].end : (ms - start) / 1000); if (!calm) raf = requestAnimationFrame(loop); }
-  function play(i, force) { if (i === now && !force) return; now = i; start = 0; if (force) calm = false; if (!raf) raf = requestAnimationFrame(loop); document.querySelector('.count').textContent = (i + 1) + ' of ' + slides.length; }
+  function loop(ms) { raf = 0; if (now < 0 || document.hidden) return; if (!start) start = ms; paint(now, calm ? moveOf(now).end : (ms - start) / 1000); if (!calm) raf = requestAnimationFrame(loop); }
+  function play(i, force) { if (i === now && !force) return; now = i; start = 0; if (force) calm = false; if (!raf) raf = requestAnimationFrame(loop); if (one('.count')) one('.count').textContent = (i + 1) + ' of ' + slides.length; }
   function go(i) { i = max(0, min(slides.length - 1, i)); slides[i].scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }
-  window.MOVES = { paint: paint, go: go, stop: function () { now = -1; } };
+  /* V saves the movement on screen as a video: standing 1080 x 1920, or lying 1920 x 1080 when the address has ?wide */
+  function film(done) {
+    if (now < 0 || film.busy) return; if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { alert('This browser cannot save a video. Please try Chrome.'); return; }
+    var i = now, lie = /[?&]wide/.test(location.search), w = lie ? 960 : 540, h = lie ? 540 : 960, cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = w * 2; cv.height = h * 2;
+    var move = moveOf(i), back = getComputedStyle(slides[i]).backgroundColor, ink = getComputedStyle(slides[i]).color, h2 = slides[i].querySelector('h2:not(.hide)'), size = lie ? 36 : 38, lines = [], begin = 0;
+    c.font = '700 ' + size + "px 'League Spartan'"; if (h2) h2.innerText.trim().split('\n').forEach(function (part) { part.trim().split(/\s+/).forEach(function (x, n) { var l = lines.length - 1; if (n && c.measureText(lines[l] + ' ' + x).width < w * .82) lines[l] += ' ' + x; else lines.push(x); }); });
+    var kind = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].filter(function (k) { return MediaRecorder.isTypeSupported(k); })[0];
+    var rec = new MediaRecorder(cv.captureStream(30), { mimeType: kind, videoBitsPerSecond: 12e6 }), parts = [], note = document.createElement('p'); film.busy = true; note.className = 'filming'; document.body.append(note);
+    rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
+    rec.onstop = function () { film.busy = false; note.remove(); var b = new Blob(parts, { type: kind.split(';')[0] }); if (typeof done === 'function') { done(b); return; } var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (document.body.dataset.name || slides[i].id) + (kind.indexOf('mp4') > 0 ? '.mp4' : '.webm'); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 6e4); };
+    (function next(ms) {
+      begin = begin || ms; var t = (ms - begin) / 1000, was = cur; c.setTransform(2, 0, 0, 2, 0, 0); c.globalAlpha = 1; c.fillStyle = back; c.fillRect(0, 0, w, h); cur = slides[i]; c.save(); move.draw(c, w, h, t); c.restore(); cur = was;
+      c.setTransform(2, 0, 0, 2, 0, 0); c.globalAlpha = E(t, .6, 2); lines.forEach(function (l, n) { word(c, l, w / 2, h * (lie ? .9 : .82) + (n - (lie ? lines.length - 1 : 0)) * size * 1.12, size, ink, 'center', '700 ' + size + "px 'League Spartan'"); }); c.globalAlpha = 1;
+      note.textContent = 'Saving your video: ' + max(0, Math.ceil(move.end + 2.5 - t)) + ' seconds. Please keep this page open.'; if (rec.state === 'inactive') rec.start(500);
+      if (t < move.end + 2.5) requestAnimationFrame(next); else rec.stop();
+    })(performance.now());
+  }
+  window.MOVES = { film: film, paint: paint, go: go, stop: function () { now = -1; } };
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(slides.indexOf(e.target)); }); }, { threshold: .6 });
   var fonts = Promise.all(['100px Gistesy', "600 20px 'League Spartan'", "700 20px 'League Spartan'", '500 20px Montserrat'].map(function (f) { return document.fonts.load(f); })).catch(function () {});
   Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { slides.forEach(function (s) { io.observe(s); }); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && !raf && now >= 0) raf = requestAnimationFrame(loop); });
-  document.querySelector('.again').onclick = function () { play(now, true); };
-  document.querySelector('.next').onclick = function () { go(now + 1); };
-  document.querySelector('.prev').onclick = function () { go(now - 1); };
-  var big = document.querySelector('.big'); if (!document.documentElement.requestFullscreen) big.hidden = true;
+  on('.again', function () { play(now, true); }); on('.next', function () { go(now + 1); }); on('.prev', function () { go(now - 1); }); on('.film', function () { film(); });
+  var big = one('.big') || {}; if (!document.documentElement.requestFullscreen) big.hidden = true;
   big.onclick = function () { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); };
   document.addEventListener('fullscreenchange', function () { big.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
   addEventListener('keydown', function (e) {
@@ -256,7 +277,8 @@
     if (/^(ArrowRight|ArrowDown|PageDown)$/.test(e.key)) { e.preventDefault(); go(now + 1); }
     else if (/^(ArrowLeft|ArrowUp|PageUp)$/.test(e.key)) { e.preventDefault(); go(now - 1); }
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(now, true); }
+    else if (e.key === 'v') film();
     else if (e.key === 'h') document.body.classList.toggle('bare');
   });
-  document.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = this.querySelector('input').value.trim(); if (v) { S.write.set(v); play(now, true); } };
+  if (one('form')) one('form').onsubmit = function (e) { e.preventDefault(); var v = this.querySelector('input').value.trim(); if (v) { S.write.set(v); play(now, true); } };
 })();
