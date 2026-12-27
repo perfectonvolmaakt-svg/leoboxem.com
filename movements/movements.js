@@ -203,6 +203,33 @@
     c.globalAlpha = 1;
   } };
 
+  /* 11. The Master Vessel, from Leo's own drawing: open above, open below, and you in the narrow middle */
+  S.master = { end: 24, draw: function (c, w, h, t) {
+    var H = min(h * .335, w * .64), x0 = w / 2, y0 = h * .375, i, k, NECK = .2;
+    var half = function (v) { v = Math.abs(v); return v < NECK ? .08 : .08 + (v - NECK) / (1 - NECK) * .62; };
+    var down = E(t, 5, 10), up = E(t, 11.5, 16.5), both = E(t, 17, 20);
+    /* the light that stays behind, first below, then above */
+    var cone = function (sgn, a) { if (a <= 0) return; var g = c.createLinearGradient(0, y0 - sgn * NECK * H, 0, y0 + sgn * H); g.addColorStop(0, fade(GOLD, 0)); g.addColorStop(.34, fade(GOLD, .6 * a)); g.addColorStop(1, fade(GOLD, .04 * a)); c.fillStyle = g; c.beginPath(); c.moveTo(x0 - .08 * H, y0 - sgn * NECK * H); c.lineTo(x0 - .08 * H, y0 + sgn * NECK * H); c.lineTo(x0 - .7 * H, y0 + sgn * H); c.lineTo(x0 + .7 * H, y0 + sgn * H); c.lineTo(x0 + .08 * H, y0 + sgn * NECK * H); c.lineTo(x0 + .08 * H, y0 - sgn * NECK * H); c.closePath(); c.fill(); };
+    var pulse = .88 + .12 * sin(t * 1.2); cone(1, E(t, 7.5, 11) * pulse); cone(-1, E(t, 14, 17.5) * pulse);
+    /* everything that moves through: loose and pale when it comes, gold once it has been through you */
+    for (i = 0; i < 420; i++) {
+      var dir = i % 2 ? 1 : -1, speed = .11 + rnd(i) * .05, begin = dir > 0 ? 4 : 10.5, trip = (t - begin) * speed - rnd(i + 40) * .75; if (trip < 0) continue;
+      var stop = dir > 0 ? 11.5 : 17.5, round = Math.floor(trip), born = begin + (round + rnd(i + 40) * .75) / speed; if (born > stop && born < 18) continue;
+      var q = (trip - round) * 2 - 1, v = dir * (q < 0 ? -1 : 1) * Math.pow(Math.abs(q), .72), through = E(q, -.12, .1);
+      var angle = rnd(i + 80) * TAU + t * (.35 + .3 * through) * dir, u = sin(angle) * mix(1, .3 + .7 * rnd(i + 120), .8), depth = .5 + .5 * cos(angle);
+      var mess = (1 - through) * (1 - both * .7), x = x0 + u * half(v) * H * .93 + mess * sin(t * 2.2 + i * 1.7) * half(v) * H * .1, y = y0 + v * H + mess * cos(t * 1.9 + i) * H * .015;
+      c.globalAlpha = E(1 - Math.abs(q), 0, .12) * mix(.4, 1, depth) * mix(.75, 1, through); dot(c, x, y, (1.1 + rnd(i + 160) * 2.3) * mix(.8, 1.25, through * depth) * H / 300, through > .5 ? GOLD : mix(0, 1, both) > .6 ? PINK : BLUSH);
+    }
+    /* the lines, drawn from you outwards */
+    var o = E(t, .2, 3); c.globalAlpha = 1; c.strokeStyle = GOLD; c.lineWidth = 2.4; c.lineCap = c.lineJoin = 'round';
+    [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sy) { var n = min(1, o * 4), m = cl((o - .25) / .75); c.beginPath(); c.moveTo(x0 + sx * .08 * H, y0); c.lineTo(x0 + sx * .08 * H, y0 + sy * NECK * n * H); if (m > 0) c.lineTo(x0 + sx * mix(.08, .7, m) * H, y0 + sy * mix(NECK, 1, m) * H); c.stroke(); }); });
+    /* you, and the circle around you */
+    var a = E(t, 2.6, 4), b = E(t, 3.2, 4.8), beat = 1 + .025 * sin(t * 1.6);
+    c.lineWidth = 1.8; c.strokeStyle = PINK; c.beginPath(); c.arc(x0, y0, .2 * H * beat, -Math.PI / 2, -Math.PI / 2 + TAU * a); c.stroke();
+    c.strokeStyle = GOLD; c.beginPath(); c.arc(x0, y0, .41 * H * (2 - beat), -Math.PI / 2, -Math.PI / 2 - TAU * b, true); c.stroke();
+    if (!S.master.you) S.master.you = new Writer('you'); S.master.you.draw(c, x0 + .225 * H, y0 + .03 * H, H * .14, PINK, cl((t - 3.6) / 1.4)); c.globalAlpha = 1;
+  } };
+
   /* ---------- playing them ---------- */
   var slides = [].slice.call(document.querySelectorAll('.slide')), now = -1, start = 0, raf = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches, calm = still;
   function paint(i, t) {
