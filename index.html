@@ -1,1310 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Remember Your Future — High-Touch Mentoring for Women in Transition | Leo Boxem</title>
-  <meta name="description" content="Guidance for women at a turning point in life and leadership. Reconnect with your purpose and move forward with clarity — one Authentic Shift™ at a time.">
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Leo Boxem · Remember Your Future™">
-  <meta property="og:title" content="Remember Your Future™ — Leo Boxem">
-  <meta property="og:description" content="Guidance for women at a turning point in life and leadership. Reconnect with your purpose and move forward with clarity — one Authentic Shift™ at a time.">
-  <meta property="og:image" content="https://www.leoboxem.com/images/ryf-banner.jpg">
-  <meta property="og:url" content="https://www.leoboxem.com">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.leoboxem.com/images/ryf-banner.jpg">
-
-  <link rel="icon" type="image/png" href="images/ryf-favicon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- League Spartan: main headings | Playfair Display: sub-headings & quotes | Montserrat: body -->
-  <!-- Note: Glacial Indifference is not on Google Fonts — League Spartan is used as the closest substitute for buttons/caps labels -->
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Outfit:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
-
-  <style>
-    /* The file is deployed as fonts/Gistesy.ttf and stored locally as fonts/gistesy.ttf */
-    @font-face { font-family: 'Gistesy'; src: url('fonts/Gistesy.ttf') format('truetype'), url('fonts/gistesy.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
-
-    /* =============================================================
-       RESET
-    ============================================================= */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      /* Palette */
-      --cream:      #fdf7f5;
-      --blush:      #e1c6b7;
-      --rose:       #b98774;
-      --red-brown:  #8d4215;
-      --dark-brown: #502a1a;
-      --gold:       #c39950;
-      --black:      #1a1a1a;
-      --white:      #ffffff;
-      --taupe:      #8c756a;
-
-      /* Fonts */
-      --f-head:   'League Spartan', sans-serif;
-      --f-serif:  'Playfair Display', Georgia, serif;
-      --f-body:   'Montserrat', sans-serif;
-      --f-script: 'Gistesy', 'Great Vibes', cursive;
-
-      --max: 1200px;
-      --pv:  88px;
-      --ph:  48px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--f-body);
-      font-size: 15px;
-      line-height: 1.9;
-      color: var(--black);
-      background: var(--cream);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    p { margin-bottom: 1em; }
-    p:last-child { margin-bottom: 0; }
-
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-    /* =============================================================
-       SCROLL REVEAL
-    ============================================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .reveal.on { opacity: 1; transform: none; }
-    .d1 { transition-delay: .1s; }
-    .d2 { transition-delay: .22s; }
-    .d3 { transition-delay: .36s; }
-    .d4 { transition-delay: .5s; }
-
-    /* =============================================================
-       LAYOUT
-    ============================================================= */
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 var(--ph);
-    }
-
-    section { padding: var(--pv) var(--ph); }
-    section > .wrap { padding-left: 0; padding-right: 0; }
-
-    /* =============================================================
-       TYPOGRAPHY ATOMS
-    ============================================================= */
-    .label {
-      font-family: var(--f-head);
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 16px;
-    }
-
-    .rule {
-      display: block;
-      width: 40px;
-      height: 1.5px;
-      background: linear-gradient(to right, var(--gold), transparent);
-      margin-bottom: 28px;
-    }
-
-    /* Main section heading — League Spartan, all caps, bold, black */
-    .h-main {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(28px, 4vw, 52px);
-      font-weight: 700;
-      text-transform: none;
-      color: var(--black);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
-    }
-
-    .h-main em {
-      font-family: var(--f-script);
-      font-style: normal;
-      font-weight: 400;
-      font-size: 1.5em;
-      line-height: 0.8;
-      color: var(--red-brown);
-      letter-spacing: 0;
-      text-transform: lowercase;
-      padding: 0 0.08em;
-    }
-
-    /* Sub-heading — Playfair Display italic, warm */
-    .h-sub {
-      font-family: var(--f-head);
-      font-style: normal;
-      font-size: clamp(18px, 2.2vw, 26px);
-      font-weight: 400;
-      color: var(--rose);
-      line-height: 1.4;
-      margin-bottom: 28px;
-    }
-
-    /* Quote / Claire box */
-    .quote-box {
-      border-left: 2px solid var(--gold);
-      padding: 22px 28px;
-      margin: 28px 0;
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-size: 15px;
-      line-height: 1.9;
-      color: var(--dark-brown);
-    }
-
-    /* =============================================================
-       BUTTONS
-    ============================================================= */
-    .btn {
-      display: inline-block;
-      font-family: var(--f-head);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      text-decoration: none;
-      text-align: center;
-      border-radius: 6px;
-      padding: 14px 22px;
-      line-height: 1.5;
-      transition: opacity .2s, transform .2s;
-      cursor: pointer;
-    }
-
-    .btn:hover { opacity: .82; transform: translateY(-2px); }
-
-    /* Dark red-brown fill — used on cream/blush backgrounds */
-    .btn-fill {
-      background: var(--red-brown);
-      color: var(--white);
-      border: 2px solid var(--red-brown);
-    }
-
-    /* Gold outline — used on light backgrounds as secondary */
-    .btn-gold {
-      background: transparent;
-      color: var(--dark-brown);
-      border: 1.5px solid var(--gold);
-    }
-
-    /* Gold fill — used on dark/rose backgrounds */
-    .btn-gold-fill {
-      background: var(--gold);
-      color: var(--black);
-      border: 2px solid var(--gold);
-    }
-
-    /* White outline — used on dark backgrounds */
-    .btn-white {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid rgba(255,255,255,.5);
-    }
-
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 32px;
-    }
-
-    /* =============================================================
-       IMAGES
-    ============================================================= */
-    .img-portrait {
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 3/4;
-    }
-
-    .img-hero {
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 4/5;
-      position: relative;
-    }
-
-    .img-wide {
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16/7;
-      margin: 44px 0;
-    }
-
-    .img-hero img,
-    .img-portrait img,
-    .img-wide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Placeholder shown until real image added */
-    .img-ph {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      font-family: var(--f-body);
-      font-size: 12px;
-      font-style: italic;
-      color: rgba(255,255,255,.7);
-      line-height: 1.6;
-    }
-
-    /* =============================================================
-       NAV
-    ============================================================= */
-    nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 400;
-      background: rgba(253,247,245,.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(195,153,80,.18);
-      padding: 0 var(--ph);
-    }
-
-    .nav-in {
-      max-width: var(--max);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      height: 66px;
-    }
-
-    /* Brand */
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .nav-logo-img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-    }
-
-    .nav-brand-name {
-      font-family: var(--f-serif);
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--black);
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    /* Links */
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: var(--f-head);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--black);
-      text-decoration: none;
-      opacity: .7;
-      transition: opacity .2s;
-    }
-
-    .nav-links a:hover { opacity: 1; }
-
-    /* Nav CTA */
-    .nav-cta {
-      font-family: var(--f-head);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--white);
-      background: var(--red-brown);
-      border-radius: 6px;
-      padding: 10px 18px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: opacity .2s;
-      flex-shrink: 0;
-    }
-
-    .nav-cta:hover { opacity: .85; }
-
-    /* =============================================================
-       SECTION 1 — HERO
-    ============================================================= */
-    #hero {
-      background: var(--cream);
-      padding-top: calc(var(--pv) + 66px);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 55fr 45fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--f-head);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--dark-brown);
-      opacity: .7;
-      margin-bottom: 20px;
-    }
-
-    h1.hero-h {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(32px, 4.6vw, 64px);
-      font-weight: 700;
-      text-transform: none;
-      color: var(--black);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 20px;
-    }
-
-    h1.hero-h em {
-      font-family: var(--f-script);
-      font-style: normal;
-      font-weight: 400;
-      color: var(--red-brown);
-      line-height: 0.8;
-      text-transform: lowercase;
-      font-size: 1.5em;
-      letter-spacing: 0;
-      padding: 0 0.08em;
-    }
-
-    .hero-serif-sub {
-      font-family: var(--f-head);
-      font-size: clamp(13px, 1.4vw, 17px);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--dark-brown);
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
-
-    .hero-body {
-      font-size: 18px;
-      line-height: 1.95;
-      color: var(--black);
-    }
-
-    .hero-img-wrap {
-      position: relative;
-    }
-
-    .hero-img-wrap::after {
-      content: '';
-      position: absolute;
-      bottom: -14px;
-      right: -14px;
-      width: 130px;
-      height: 130px;
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      opacity: .3;
-      pointer-events: none;
-    }
-
-    /* =============================================================
-       SECTION 2 — TRANSITION
-    ============================================================= */
-    #transition { background: var(--white); }
-
-    .transition-center {
-      max-width: 780px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .trans-label {
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-size: clamp(16px, 1.8vw, 20px);
-      color: var(--rose);
-      margin-bottom: 14px;
-    }
-
-    .trans-body {
-      text-align: left;
-      font-size: 15px;
-      line-height: 2.05;
-    }
-
-    /* =============================================================
-       SECTION 3 — WHAT THIS WORK IS
-    ============================================================= */
-    #what { background: var(--cream); }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
-      align-items: start;
-    }
-
-    .what-list {
-      list-style: none;
-      margin: 20px 0 36px;
-    }
-
-    .what-list li {
-      padding: 10px 0 10px 24px;
-      position: relative;
-      font-size: 15px;
-      border-bottom: 1px solid rgba(195,153,80,.15);
-    }
-
-    .what-list li:first-child { border-top: 1px solid rgba(195,153,80,.15); }
-
-    .what-list li::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 18px;
-      width: 10px; height: 1px;
-      background: var(--gold);
-    }
-
-    .img-sticky { position: sticky; top: 90px; }
-
-    /* =============================================================
-       SECTION 4 — ABOUT LEO
-    ============================================================= */
-    #about { background: var(--blush); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 72px;
-      align-items: center;
-    }
-
-    /* =============================================================
-       SECTION 5 — THE JOURNEY
-    ============================================================= */
-    #journey { background: var(--cream); }
-
-    .path-sub { font-size: clamp(12.5px, 3.4vw, 22px); }
-
-    .remember-heading {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(26px, 3vw, 38px);
-      font-weight: 700;
-      text-transform: none;
-      color: var(--black);
-      line-height: 1.2;
-      text-align: center;
-      text-wrap: balance;
-      margin-top: 56px;
-    }
-
-    .remember-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 32px;
-    }
-
-    .remember-card {
-      border-radius: 12px;
-      padding: 44px 20px 40px;
-      text-align: center;
-    }
-
-    .remember-card-1 { background: #f4e7df; }
-    .remember-card-2 { background: var(--blush); }
-    .remember-card-3 { background: var(--taupe); }
-
-    .remember-word {
-      font-family: var(--f-script);
-      font-size: 44px;
-      line-height: 1;
-      color: var(--red-brown);
-      margin-bottom: 14px;
-    }
-
-    .remember-line {
-      font-family: var(--f-head);
-      font-size: clamp(20px, 1.9vw, 25px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.25;
-      text-transform: uppercase;
-      text-wrap: balance;
-      color: var(--dark-brown);
-    }
-
-    .remember-card-3 .remember-word { color: #f4e7df; }
-    .remember-card-3 .remember-line { color: var(--white); }
-
-    .remember-close {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(22px, 2.6vw, 32px);
-      font-weight: 600;
-      color: var(--black);
-      line-height: 1.3;
-      text-align: center;
-      margin-top: 40px;
-    }
-
-    .overview-visual { display: block; max-width: 560px; margin: 32px auto 0; }
-    .overview-visual img { display: block; width: 100%; height: auto; }
-
-    .j-track {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 56px;
-    }
-
-    .j-card {
-      background: var(--white);
-      border: 1px solid rgba(195,153,80,.2);
-      border-radius: 12px;
-      padding: 26px 20px;
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .j-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 48px rgba(80,42,26,.08);
-    }
-
-    .j-num {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--f-serif);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .j-step-label {
-      font-family: var(--f-head);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .j-title {
-      font-family: var(--f-serif);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--dark-brown);
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-
-    .j-list {
-      list-style: none;
-      font-size: 13px;
-      line-height: 1.85;
-      color: var(--black);
-    }
-
-    .j-list li {
-      padding-left: 12px;
-      position: relative;
-    }
-
-    .j-list li::before {
-      content: '·';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-size: 16px;
-      line-height: 1.4;
-    }
-
-    /* =============================================================
-       SECTION 6 — START HERE
-    ============================================================= */
-    #podcast { background: #fdf7f5; }
-    #podcast .h-sub { color: #b98774; }
-    #podcast .start-list li::before { color: #b98774; }
-    #podcast .rule { background: linear-gradient(to right, #b98774, transparent); }
-
-    .start-list {
-      list-style: none;
-      margin: 20px 0 28px;
-    }
-
-    .start-list li {
-      padding: 11px 0 11px 28px;
-      position: relative;
-      font-size: 15px;
-      border-bottom: 1px solid rgba(195,153,80,.15);
-    }
-
-    .start-list li:first-child { border-top: 1px solid rgba(195,153,80,.15); }
-
-    .start-list li::before {
-      content: '✦';
-      position: absolute;
-      left: 0; top: 13px;
-      font-size: 8px;
-      color: var(--gold);
-    }
-
-    /* =============================================================
-       SECTION 7 — WORK WITH LEO
-    ============================================================= */
-    #work { background: #8c756a; }
-
-    /* Text on rose background */
-    #work .label { color: var(--blush); }
-    #work .h-main { color: var(--white); }
-    #work .h-sub { color: rgba(255,255,255,.75); }
-    #work .rule { background: linear-gradient(to right, #e1c6b7, transparent); }
-    #work .work-body { color: rgba(255,255,255,.9); }
-    #work strong { color: var(--white); }
-
-    .work-items {
-      list-style: none;
-      margin: 16px 0 20px;
-    }
-
-    .work-items li {
-      padding: 8px 0 8px 22px;
-      position: relative;
-      font-size: 15px;
-      color: rgba(255,255,255,.88);
-    }
-
-    .work-items li::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 17px;
-      width: 10px; height: 1px;
-      background: #e1c6b7;
-    }
-
-    .work-note {
-      padding: 20px 24px;
-      background: rgba(0,0,0,.12);
-      border-left: 2px solid #e1c6b7;
-      border-radius: 0 8px 8px 0;
-      font-style: italic;
-      font-size: 14px;
-      color: rgba(255,255,255,.8);
-      line-height: 1.8;
-      margin: 20px 0 28px;
-    }
-
-    /* =============================================================
-       SECTION 8 — CLOSING
-    ============================================================= */
-    #closing {
-      background: var(--blush);
-      text-align: center;
-    }
-
-    .closing-in {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .closing-logo {
-      margin-bottom: 28px;
-    }
-
-    .closing-logo img {
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
-      margin: 0 auto;
-      display: block;
-    }
-
-    .closing-body {
-      font-size: 16px;
-      line-height: 2.05;
-      color: var(--dark-brown);
-    }
-
-    .closing-note {
-      font-size: 13px;
-      line-height: 1.95;
-      font-style: italic;
-      color: var(--dark-brown);
-      opacity: .75;
-      max-width: 600px;
-      margin: 24px auto 36px;
-    }
-
-    /* =============================================================
-       FOOTER
-    ============================================================= */
-    footer {
-      background: var(--taupe);
-      padding: 48px var(--ph);
-      text-align: center;
-    }
-
-    .footer-name {
-      font-family: var(--f-serif);
-      font-size: 20px;
-      font-weight: 500;
-      font-style: italic;
-      color: var(--white);
-      margin-bottom: 8px;
-    }
-
-    .footer-tag {
-      font-family: var(--f-head);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--white);
-      opacity: .9;
-      margin-bottom: 24px;
-    }
-
-    .footer-links {
-      font-family: var(--f-head);
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.85);
-    }
-
-    .footer-links a {
-      color: var(--white);
-      text-decoration: none;
-      opacity: 1;
-    }
-
-    .footer-links a:hover { opacity: 1; }
-
-    /* =============================================================
-       MOBILE
-    ============================================================= */
-    .nav-links a { white-space: nowrap; }
-
-    @media (max-width: 1180px) {
-      .nav-links { display: none; }
-    }
-
-    @media (max-width: 880px) {
-      :root { --pv: 60px; --ph: 24px; }
-
-      .nav-links { display: none; }
-
-      .hero-grid,
-      .two-col,
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-
-      .hero-grid > *,
-      .two-col > *,
-      .about-grid > * { min-width: 0; }
-
-      .hero-text > img { max-width: 100%; object-fit: contain; object-position: left; }
-
-      .about-grid { direction: rtl; }
-      .about-grid > * { direction: ltr; }
-
-      h1.hero-h { font-size: 38px; }
-      .hero-body { font-size: 15px; }
-      .hero-img-wrap { display: none; }
-
-      .btns { flex-direction: column; }
-      .btn { text-align: center; }
-
-      .remember-grid { grid-template-columns: 1fr; }
-      .j-track { grid-template-columns: 1fr 1fr; }
-      .j-card:last-child { grid-column: auto !important; }
-      .img-sticky { position: static; }
-    }
-
-    @media (max-width: 520px) {
-      .j-track { grid-template-columns: 1fr; }
-      .j-card { grid-column: auto !important; }
-      .label { font-size: 15px; letter-spacing: 0.16em; }
-      .overview-visual { margin: 16px calc(-1 * var(--ph)) 0; max-width: none; }
-
-      .nav-in { gap: 12px; }
-      .nav-brand { flex-shrink: 1; min-width: 0; }
-      .nav-brand-name { font-size: 13px; white-space: normal; }
-      .nav-cta { padding: 9px 12px; letter-spacing: 0.08em; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remember Your Future™ | Leo Boxem, Legacy Mentor and Speaker</title>
+<meta name="description" content="There is music inside you that is not meant to remain inside. I help ambitious women in midlife find and activate their true purpose and build an Authentic Legacy™.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leo Boxem · Remember Your Future™">
+<meta property="og:title" content="There is music inside you that is not meant to remain inside.">
+<meta property="og:description" content="I help ambitious women in midlife find and activate their true purpose and build an Authentic Legacy™ that is meaningful, profitable and worth living every day.">
+<meta property="og:image" content="https://www.leoboxem.com/images/ryf-banner.jpg">
+<meta property="og:url" content="https://www.leoboxem.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.leoboxem.com/images/ryf-banner.jpg">
+<link rel="icon" type="image/png" href="/images/ryf-favicon.png">
+<style>
+@font-face{font-family:'League Spartan';font-weight:100 900;font-display:swap;src:url(/home/spartan.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(/home/mont.woff2) format('woff2')}
+@font-face{font-family:Gistesy;font-display:swap;src:url(/fonts/Gistesy.ttf) format('truetype')}
+/* Colours: RYF Visual Identity V1 */
+:root{color-scheme:light;--pink:#FDF7F5;--ivory:#F7F2EB;--blush:#E7D5CB;--ink:#382820;--gold:#D5B778;--antique:#A8793E;--red:#CE4121;--earth:#8D4215;--edge:8vw;--bold:'League Spartan',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font:400 20px/1.65 Montserrat,sans-serif;color:var(--ink);background:var(--pink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+p{text-wrap:pretty}
+#strings{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+h1,h2,h3,.say,.huge{font-family:var(--bold);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-weight:700;font-size:clamp(40px,5vw,82px);line-height:.99}
+h2{font-weight:700;font-size:clamp(38px,4.5vw,72px);line-height:1.02}
+.say{font-weight:600;font-size:clamp(25px,2.4vw,38px);line-height:1.2;letter-spacing:-.015em}
+.in>*+p{margin-top:1.15em}
+.in>h2+p{margin-top:1.1em}
+section{position:relative}
+.dark{background:var(--ink);color:var(--pink)}
+.dark .say{color:var(--gold)}
+.ivory{background:var(--ivory)}
+.blush{background:var(--blush)}
+.light{background:var(--pink)}
+.stage{display:none}
+
+.top{position:absolute;z-index:4;left:var(--edge);top:34px;display:flex;gap:34px;align-items:baseline;font:600 18px/1.2 var(--bold)}
+.top b{font-size:22px;margin-right:12px}
+.top a,footer a{color:inherit;text-decoration-color:var(--antique);text-underline-offset:6px;text-decoration-thickness:1px}
+.top a{padding:12px 0}
+
+.hero{min-height:max(100svh,760px);display:grid;grid-template-columns:1fr 42vw;background:var(--blush)}
+.hero .in{align-self:center;margin:100px 4vw 25vh var(--edge)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;position:absolute;inset:0}
+.hero figure{position:relative}
+.hero .sub{margin-top:1.3em;max-width:30em;font-size:19px}
+.go{display:inline-block;margin-top:30px;padding:23px 40px 19px;border-radius:3px;background:var(--red);color:#fff;font:600 21px/1.2 var(--bold);text-decoration:none;transition:background-color .2s}
+.go:hover{background:var(--earth)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--antique);outline-offset:4px}
+
+.side{min-height:150vh;display:flex;align-items:center}
+.side .in{width:min(560px,39vw);margin-left:var(--edge)}
+
+.steps{padding:16vh 0 10vh}
+.steps .script{font:400 clamp(84px,11vw,184px)/1.15 Gistesy,cursive;color:var(--antique);margin-left:var(--edge)}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;width:min(560px,41vw);margin-left:var(--edge)}
+.step h2{font-size:clamp(46px,6vw,98px);line-height:.95}
+.step p{margin-top:1.1em}
+
+.legacy{padding:34vh 24px 38vh;text-align:center}
+.huge{font-weight:700;font-size:clamp(44px,7.4vw,130px);line-height:.98;letter-spacing:-.035em;max-width:11em;margin:0 auto}
+.legacy .say{margin-top:1.2em;font-weight:500}
+
+.split{display:grid;grid-template-columns:42vw 1fr;min-height:120vh;align-items:center}
+.split img{width:100%;height:100%;object-fit:cover}
+.split .in{margin:14vh var(--edge) 14vh 7vw;max-width:620px}
+
+.voices{padding:18vh 0}
+.voices .in{width:min(560px,40vw);margin-left:var(--edge)}
+blockquote{margin-top:62px}
+blockquote p{font:500 clamp(23px,1.9vw,29px)/1.32 var(--bold);letter-spacing:-.01em}
+cite{display:block;margin-top:14px;font-style:normal;font-size:17px}
+
+.doors{padding:18vh var(--edge) 20vh}
+.doors h2{max-width:13em}
+.rows{margin-top:80px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:baseline;padding:44px 0 46px;color:inherit;text-decoration:none}
+.row h3{font-weight:600;font-size:clamp(30px,3.3vw,54px);line-height:1.02}
+.row p{font-size:19px;line-height:1.55}
+.row u{text-decoration-color:var(--antique);text-underline-offset:6px;text-decoration-thickness:1px}
+
+.close{min-height:135vh;padding:20vh 24px 0;text-align:center;overflow:clip}
+.close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.close::after{content:"";position:absolute;inset:0;background:rgba(48,33,25,.82)}
+.close .in{position:relative;z-index:1;width:min(1060px,100%);margin:0 auto}
+.close .huge{margin-top:.5em}
+.close .go{margin-top:52px}
+footer{text-align:center;padding:64px 24px 100px;font-size:16px}
+footer img{width:110px;margin:0 auto 18px}
+footer p+p{margin-top:8px}
+footer a{display:inline-block;padding:8px 9px}
+
+#sound{position:fixed;right:22px;bottom:22px;z-index:5;display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid var(--gold);border-radius:3px;background:var(--ink);color:var(--pink);font:600 17px/1.2 var(--bold);cursor:pointer}
+#sound span{padding-top:3px}
+#sound[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+
+@media(max-width:60rem){
+ :root{--edge:24px}
+ body{font-size:18.5px;line-height:1.6}
+ .top{gap:20px;top:18px;right:24px;justify-content:space-between}.top b{font-size:clamp(16px,5vw,20px);margin:0;white-space:nowrap}.top a{display:none}.top a:last-child{display:block}
+ .hero{display:block;min-height:0}
+ .hero .in{margin:0 24px;padding-top:92px}
+ .hero .sub{font-size:18px}
+ .hero figure{height:112vw;max-height:900px}
+ .hero .stage{height:25svh}
+ .stage{display:block;height:54svh}
+ .side{display:block;min-height:0;padding:28px 0 84px}
+ .side .in,.voices .in,.step{width:auto;max-width:620px;margin:0 24px}
+ .steps{padding:64px 0 40px}
+ .band{display:block;position:sticky;top:0;height:46svh;background:var(--ivory);z-index:2}
+ .step{min-height:0;display:block;padding:34px 0 84px}
+ .legacy{padding:27svh 20px 30svh}
+ .split{display:block;min-height:0}
+ .split img{height:auto;aspect-ratio:4/5}
+ .split .in{margin:60px 24px 76px}
+ .voices{padding:12px 0 80px}.voices .stage{height:40svh}
+ .doors{padding:80px 24px 90px}
+ .rows{margin-top:52px}
+ .row{grid-template-columns:minmax(0,1fr);gap:12px;padding:32px 0 36px}
+ .row h3{font-size:34px}
+ .close{min-height:120svh;padding-top:96px}
+ .close .go{width:100%;max-width:420px}
+ #sound{right:14px;bottom:14px}
+ .away #sound{width:48px;padding:0;justify-content:center;border-radius:50%}.away #sound span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
+</style>
 </head>
 <body>
+<canvas id="strings" aria-hidden="true"></canvas>
+<button id="sound" type="button" aria-pressed="false" aria-label="Play with sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg><span>Play with sound</span></button>
 
-  <!-- =============================================================
-       NAV
-  ============================================================= -->
-  <nav>
-    <div class="nav-in">
-
-      <a href="#hero" class="nav-brand">
-        <span class="nav-brand-name">Remember Your Future™</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="/call">Your Next Level Session</a></li>
-        <li><a href="https://app.helloaudio.fm/feed/2eb98fa1-1d6e-4e68-b8cf-1ff417c66ce4/signup" target="_blank" rel="noopener">Podcast</a></li>
-        <li><a href="#about">About Leo</a></li>
-        <li><a href="/retreat">Retreat</a></li>
-      </ul>
-
-      <a href="/call" class="nav-cta">Book a Free Session</a>
-
-    </div>
-  </nav>
-
-
-  <!-- =============================================================
-       SECTION 1 — HERO
-  ============================================================= -->
-  <section id="hero">
-    <div class="wrap">
-
-      <!-- Two columns: text left, image right -->
-      <div class="hero-grid">
-
-        <div class="hero-text reveal d1">
-          <img src="images/ryf-expertise-logo-1.png" alt="Remember Your Future" style="height: 64px; width: auto; display: block; margin-bottom: 28px;">
-
-          <h1 class="hero-h">There is a <em>hidden gift</em> in the <em>crossroad</em> you are facing right now.</h1>
-
-          <div class="hero-body reveal d2">
-            <p>What was aligned, isn't anymore.<br>
-            Not because you failed.<br>
-            Because you are evolving into something more aligned<br>
-            <em>(and your Soul is knocking on the door — until you answer....)</em></p>
-            <p>You are here for a reason.</p>
-            <p><strong>And there is a proven path forward<br>
-            if you are ready to get to your next level.</strong></p>
-          </div>
-
-          <div class="reveal d3" style="margin-top: 28px;">
-            <p style="font-family: var(--f-head); font-size: 15px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px;">Book Your Free Session</p>
-            <p style="font-size: 13px; font-style: italic; color: var(--taupe, #8c756a); line-height: 1.7; margin-bottom: 14px;">A heart-to-heart to make sense of where you are — and what comes next.</p>
-            <a href="/call" class="btn btn-gold">Reserve your spot</a>
-          </div>
-
-        </div>
-
-        <div class="hero-img-wrap reveal d3">
-          <div class="img-hero">
-            <img src="images/leo-ibiza-sea.jpg" alt="Leo Boxem in Ibiza">
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       BANNER — FULL WIDTH
-  ============================================================= -->
-  <div style="width: 100%; line-height: 0;">
-    <img src="images/ryf-banner.jpg" alt="Remember Your Future — because you are here for a reason"
-         style="width: 100%; height: auto; display: block;">
+<header class="hero" data-scene="stave">
+  <nav class="top" aria-label="Main"><b>Remember Your Future™</b><a href="#work">The work</a><a href="#leo">Leo</a><a href="#ways">Ways in</a><a href="/authentic-legacy-roadmap-masterclass">Masterclass</a></nav>
+  <div class="in">
+    <h1>There is music inside you that is not meant to remain inside.</h1>
+    <p class="sub">I’m Leo Boxem. I help ambitious women in midlife find and activate their true purpose and build an Authentic Legacy™ that is meaningful, profitable and worth living every day.</p>
+    <a class="go" href="/call">Talk with Leo</a>
   </div>
-
-
-  <!-- =============================================================
-       SECTION 2 — TRANSITION
-  ============================================================= -->
-  <section id="transition">
-    <div class="wrap">
-      <div class="transition-center">
-
-        <p class="trans-label reveal">You Are in the In-Between</p>
-
-        <h2 class="h-main reveal d1">You being <em>in-between</em><br>is not a crisis.</h2>
-        <p class="h-sub reveal d2">It is a turning point — and it might be the best thing happening to you.</p>
-
-        <div class="trans-body reveal d2">
-          <p>When the old no longer works<br>
-          and the new has not yet arrived,<br>
-          you may find yourself in what I call <strong>the in-between.</strong></p>
-
-          <p>It can feel uncertain. Uncomfortable. Even confusing.</p>
-
-          <p>But I want you to know:<br>
-          You are not in crisis. You did not fail.<br>
-          You are in transition.</p>
-
-          <p>That means something in you is ready to change.<br>
-          <strong>Something more aligned is waiting for you.</strong></p>
-
-          <p>From the outside, life looks successful.<br>
-          But internally, something is shifting.</p>
-
-          <p>Your Soul is knocking on the door — waiting for you to be true to your purpose.</p>
-
-          <p>You are not starting over. You are in transition.</p>
-
-          <p><strong>These moments — as uncomfortable as they feel — carry the greatest opportunity for growth, clarity, and meaningful change.</strong></p>
-
-          <p><strong>I have been in your shoes. So have many of the women I've guided toward clarity.<br>
-          And I know the best way to get to your truth and new direction — one honest step at a time.</strong></p>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       SECTION 3 — WHAT THIS WORK IS
-  ============================================================= -->
-  <section id="what">
-    <div class="wrap">
-      <div class="two-col">
-
-        <div class="what-text">
-          <span class="label reveal">The Work</span>
-          <h2 class="h-main reveal d1">Remember<br><em>Your</em> Future™</h2>
-          <p class="h-sub reveal d1">Not a method. A way of living.</p>
-          <span class="rule reveal d1"></span>
-
-          <div class="reveal d2">
-            <p>It means reconnecting with who you already are — and building a life and work that reflects that truth.</p>
-            <p>Not through pressure. Not through endless healing.</p>
-            <p>Through clarity. Alignment. And consistent movement.</p>
-            <p><em>One Authentic Shift™ at a time.</em></p>
-          </div>
-
-          <span class="label reveal d2" style="margin-top: 24px;">Inside this work, you will learn to:</span>
-
-          <ul class="what-list reveal d2">
-            <li>Recognize the transition you are in</li>
-            <li>Reconnect with your purpose</li>
-            <li>Make decisions with clarity</li>
-            <li>Express your life's work with confidence</li>
-            <li>Build a life that feels true</li>
-          </ul>
-
-        </div>
-
-        <div class="img-sticky reveal d1">
-          <div class="img-portrait">
-            <img src="images/ibiza-perfectly-imperfect.jpg" alt="Perfectly imperfect — Ibiza rocks and bracelet">
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       SECTION 4 — ABOUT LEO
-  ============================================================= -->
-  <section id="about">
-    <div class="wrap">
-      <div class="about-grid">
-
-        <div class="reveal d1">
-          <div class="img-portrait">
-            <img src="images/leo-professional-wild.jpg" alt="Leo Boxem">
-          </div>
-        </div>
-
-        <div class="about-text">
-          <span class="label reveal">Your Guide</span>
-          <h2 class="h-main reveal d1"><em>About</em> Leo</h2>
-          <p class="h-sub reveal d1">Leo Boxem is a guide for women in transition.</p>
-          <span class="rule reveal d1"></span>
-
-          <div class="reveal d2">
-            <p>Her work is grounded in lived experience, deep listening, and practical wisdom.</p>
-            <p>She does not believe in quick fixes. She believes in honest change.</p>
-            <p>She doesn't believe in years and years of healing old wounds. She has her own way of helping you rapidly heal in a way that actually lasts.</p>
-            <p>She doesn't chit-chat on the surface. She speaks about what truly matters — in a light way.</p>
-            <p>After facing life-altering challenges herself, Leo discovered that transformation does not begin with action. <strong>It begins with truth.</strong></p>
-            <p>Today, she helps women recognize the transition they are in, reconnect with their purpose, fully express their life's work, and create meaningful change — one Authentic Shift™ at a time.</p>
-          </div>
-
-          <div class="btns reveal d3">
-            <a href="/call" class="btn btn-fill">Have an Honest Conversation with Leo</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="quote-box reveal d3" style="margin-top: 44px; max-width: 100%;">
-        <p>If you are reading this, you may be in that moment now.</p>
-        <p>You have built a life that works. But something inside you is asking for more honesty, more meaning, more alignment.</p>
-        <p>You are not looking for motivation. You are looking for direction — and the right environment to grow into your next chapter.</p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       SECTION 5 — THE JOURNEY
-  ============================================================= -->
-  <section id="journey">
-    <div class="wrap">
-
-      <span class="label reveal">How to Remember Your Future™</span>
-      <h2 class="h-main reveal d1">Your Path Forward</h2>
-      <p class="h-sub path-sub reveal d1">You only have to decide on the next natural step forward.</p>
-
-      <picture class="overview-visual reveal">
-        <img src="images/ryf-overview-sacred-geometry-phone.png" alt="Remember Your Future: Private 1:1 Mentoring, Group Program, In Person Retreat in Ibiza and Mallorca, Motivational Speaking and Collaboration, Resources to Remember, The Daily Podcast, Community and Movement" loading="lazy">
-      </picture>
-
-      <h3 class="remember-heading reveal">3 steps to Remember Your Future</h3>
-
-      <div class="remember-grid">
-        <div class="remember-card remember-card-1 reveal">
-          <p class="remember-word">remember</p>
-          <p class="remember-line">who you are</p>
-        </div>
-        <div class="remember-card remember-card-2 reveal d1">
-          <p class="remember-word">remember</p>
-          <p class="remember-line">why you are here</p>
-        </div>
-        <div class="remember-card remember-card-3 reveal d2">
-          <p class="remember-word">remember</p>
-          <p class="remember-line">what you are here to lead</p>
-        </div>
-      </div>
-
-      <p class="remember-close reveal d3">And find the courage to live it fully.</p>
-
-    </div>
-
-    <div class="reveal" style="margin-top: 56px; margin-left: calc(-1 * var(--ph)); margin-right: calc(-1 * var(--ph)); margin-bottom: calc(-1 * var(--pv)); line-height: 0;">
-      <img src="images/ibiza-path.jpg" alt="Path along the Ibiza sea" style="width: 100%; height: auto; display: block;">
-    </div>
-
-  </section>
-
-
-  <!-- =============================================================
-       TESTIMONIALS
-  ============================================================= -->
-  <section id="testimonials" style="background: #e1c6b7;">
-    <div class="wrap">
-      <span class="label reveal" style="text-align: center; display: block; margin-bottom: 40px;">What Women Say</span>
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-        <div class="reveal">
-          <img src="images/testimonial-1.jpg" alt="Testimonial" style="width: 100%; height: auto; border-radius: 12px; display: block;">
-        </div>
-        <div class="reveal d1">
-          <img src="images/testimonial-2.jpg" alt="Testimonial" style="width: 100%; height: auto; border-radius: 12px; display: block;">
-        </div>
-        <div class="reveal d2">
-          <img src="images/testimonial-3.jpg" alt="Testimonial" style="width: 100%; height: auto; border-radius: 12px; display: block;">
-        </div>
-      </div>
-
-
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       SECTION 6 — WORK WITH LEO
-  ============================================================= -->
-  <section id="work">
-    <div class="wrap">
-      <div class="two-col">
-
-        <div class="work-text">
-          <span class="label reveal">Work With Leo</span>
-          <h2 class="h-main reveal d1">Something in Your Life<br>Is <em style="color: var(--white);">Shifting</em>?</h2>
-          <p class="h-sub reveal d1" style="color: rgba(255,255,255,.7);">Sometimes clarity comes through conversation.</p>
-          <span class="rule reveal d1"></span>
-
-          <div class="reveal d2 work-body">
-            <p>Your Next Level Session is a private one-on-one conversation with Leo. A safe, focused space where we explore:</p>
-          </div>
-
-          <ul class="work-items reveal d2">
-            <li>Where you are right now</li>
-            <li>What is changing in your life</li>
-            <li>What may be holding you back</li>
-            <li>What your next natural step could be</li>
-          </ul>
-
-          <div class="work-note reveal d3">
-            If it feels aligned, I may share how we can continue working together — but even if not, this session is full of value and stands completely on its own.
-          </div>
-
-          <a href="/call" class="btn reveal d3" style="background: #e1c6b7; color: var(--dark-brown); border: 2px solid #e1c6b7;">Reserve Your Free 'Next Level Session'</a>
-        </div>
-
-        <div class="reveal d1">
-          <div class="img-portrait">
-            <img src="images/talk-to-leo-3-4.jpg" alt="Talk to Leo">
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       SECTION 7 — THE FOUNDATION: THE DAILY RETURN
-  ============================================================= -->
-  <section id="podcast">
-    <div class="wrap">
-      <div class="two-col">
-
-        <div class="start-text">
-          <span class="label reveal">The Foundation</span>
-          <h2 class="h-main reveal d1">You can start here <em>today</em></h2>
-          <p class="h-sub reveal d1">Not through pressure. Through presence.</p>
-          <span class="rule reveal d1"></span>
-
-          <div class="reveal d2">
-            <p><strong>The Daily Return™ podcast</strong></p>
-            <p>A daily practice of returning to yourself, reconnecting with what matters, and living your truth.</p>
-          </div>
-
-          <p class="reveal d2" style="font-weight: 700; color: var(--dark-brown); margin-top: 18px;">Before you do important work, return to yourself first.</p>
-
-          <div class="btns reveal d3">
-            <a href="https://app.helloaudio.fm/feed/2eb98fa1-1d6e-4e68-b8cf-1ff417c66ce4/signup" target="_blank" rel="noopener" class="btn btn-gold-fill">Listen to The Daily Return™ Podcast</a>
-          </div>
-
-          <div class="reveal d3" style="margin-top: 32px;">
-            <p style="margin-bottom: 6px;"><strong>The Remember Your Future™ movement</strong></p>
-            <p>The movement for midlife women who know they are meant for more.</p>
-          </div>
-
-          <div class="btns reveal d3" style="margin-top: 16px;">
-            <a href="https://substack.com/@leoboxem" target="_blank" rel="noopener" class="btn btn-gold-fill">Join the RYF Community on Substack</a>
-          </div>
-          <p class="reveal d3" style="margin-top: 10px; font-size: 13px; color: var(--dark-brown);">Both are free to join.</p>
-        </div>
-
-        <div class="reveal d1">
-          <div class="img-portrait">
-            <img src="images/leo-with-group.jpg" alt="Leo with group">
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="reveal" style="margin-top: 56px; margin-left: calc(-1 * var(--ph)); margin-right: calc(-1 * var(--ph)); margin-bottom: calc(-1 * var(--pv)); line-height: 0;">
-      <img src="images/ibiza-sea.jpg" alt="Ibiza sea" style="width: 100%; height: auto; display: block;">
-    </div>
-
-  </section>
-
-
-  <!-- =============================================================
-       SECTION 8 — CLOSING INVITATION
-  ============================================================= -->
-  <section id="closing">
-    <div class="wrap">
-      <div class="closing-in">
-
-        <!-- Round RYF logo
-             → Rename your chosen logo PNG to: images/ryf-logo-round.png
-             → Suggestion: use LOGO 1 (white background) or LOGO 3 (support icon) -->
-        <div class="closing-logo reveal">
-          <img src="images/ryf-logo-transparent-back.png" alt="Remember Your Future">
-        </div>
-
-        <span class="label reveal" style="display:block; text-align:center;">Your Invitation</span>
-
-        <h2 class="h-main reveal d1">You Do <em>Not</em> Have to<br>Figure It Out Alone</h2>
-        <p class="h-sub reveal d1" style="color: var(--dark-brown);">You are not late. You are not behind.</p>
-
-        <div class="closing-body reveal d2">
-          <p>You are exactly where you need to be to begin your next chapter.</p>
-          <p>And you do not have to figure it out alone.<br>
-          <strong style="color: var(--dark-brown);">Let's have an honest conversation. Start here.</strong></p>
-        </div>
-
-        <p class="closing-note reveal d2">
-          Your Next Level Session is a complimentary, private conversation with Leo — 45 minutes to help you make sense of where you are, and discover the opportunity hidden inside this moment of change.
-        </p>
-
-        <a href="/call" class="btn btn-gold-fill reveal d3" style="font-size: 12px; padding: 17px 34px;">
-          Book Your 'Next Level Session' — It's Free
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =============================================================
-       FOOTER
-  ============================================================= -->
-  <footer>
-    <p class="footer-name">Remember Your Future™</p>
-    <p class="footer-tag">Leo Boxem · Mallorca, Spain</p>
-    <p class="footer-links">
-      © 2026 Leontine Boxem &nbsp;·&nbsp;
-      <a href="mailto:leo@leoboxem.com">Contact</a>
-      &nbsp;·&nbsp;
-      <a href="https://www.leoboxem.com">www.leoboxem.com</a>
-    </p>
-  </footer>
-
-
-  <!-- =============================================================
-       SCROLL REVEAL
-  ============================================================= -->
-  <script>
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-  </script>
-
+  <div class="stage"></div>
+  <figure><img src="/home/rocks.jpg" alt="Leo Boxem laughing in front of a stone wall, a hand in her hair"></figure>
+</header>
+
+<main>
+<section class="side dark" data-scene="tangle">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>I know you have been successful, but something hasn’t seen the light.</h2>
+    <p>I know you have heard the calling. I know you have tried your best.</p>
+    <p>There is a vision you can feel but have not fully brought into form. There are ideas, experience and possibilities that have not come together yet. There is a gap between what you know inside and what is happening in your actual life.</p>
+  </div>
+</section>
+
+<section class="side light" data-scene="open">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>It’s not about starting from scratch.</h2>
+    <p class="say">It’s about bringing out what has been waiting to come through you all along.</p>
+    <p>You are starting from everything you have lived, learned, created, overcome and become.</p>
+    <p>You do not need to become someone else.</p>
+  </div>
+</section>
+
+<section class="steps ivory" id="work">
+  <div class="stage band"></div>
+  <p class="script">remember</p>
+  <article class="step" data-scene="one"><h2>who you are</h2><p>The woman you already are, beneath everything you have had to prove.</p></article>
+  <article class="step" data-scene="two"><h2>why you are here</h2><p>The thread of your life, and why your path has unfolded the way it has.</p></article>
+  <article class="step" data-scene="three"><h2>what you are here to lead</h2><p>Your life’s work, in a form you can actually see, hold and build on.</p><p class="say">And find the courage to live it fully.</p></article>
+</section>
+
+<section class="side dark" data-scene="infinity">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>We do not go within to stay within.</h2>
+    <p>Inner truth without outer expression remains incomplete. Outer success without inner alignment may cost you the very life you are trying to create.</p>
+    <p>In the new era, we cannot just choose between one of them. It will only work if we merge them together.</p>
+    <p class="say">Safety is the beginning. Expression is the point.</p>
+  </div>
+</section>
+
+<section class="legacy blush" data-scene="wave">
+  <div class="in">
+    <h2 class="huge">Your legacy belongs to your life, not to your death or your retirement.</h2>
+    <p class="say">It is something you are living, creating and expressing now.</p>
+  </div>
+</section>
+
+<section class="split light" id="leo" data-scene="edge">
+  <img src="/home/wild.jpg" alt="Leo Boxem looking straight at you, the wind in her hair" loading="lazy">
+  <div class="in">
+    <h2>I know the way back&nbsp;— and I still use it.</h2>
+    <p>I have spent more than two decades in transformation work. For years I was encouraged to choose a niche: healer, coach, spiritual mentor, business mentor, leadership mentor. Each one described part of my work. None captured the whole.</p>
+    <p>I work where they meet: deep inner work, embodied power, authentic leadership and tangible success.</p>
+    <p>I don’t believe in quick fixes. I believe in honest change. I don’t chit-chat on the surface. I speak about what truly matters, in a light way.</p>
+    <p class="say">My life is not the price I pay for my life’s work. Living it is the work. Enjoying it is part of the legacy.</p>
+  </div>
+</section>
+
+<section class="voices ivory" data-scene="song">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>What women say</h2>
+    <blockquote><p>“To me, Leontine is above all a mirror of leadership. Just by working with her my own leadership grows inside myself; and that feels insanely good, powerful and peaceful.”</p><cite>Doran van Veenendaal, Business &amp; Leadership Coach</cite></blockquote>
+    <blockquote><p>“Leontine’s guidance is pure, precise and focused on my success.”</p><cite>Anneliek van der Heijden, Leader, Creator, Entrepreneur</cite></blockquote>
+    <blockquote><p>“Working with Leontine brings me into fast track personal, leadership and business development...”</p><cite>Nadine Hamburger, Executive Coach and Industry Leader</cite></blockquote>
+  </div>
+</section>
+
+<section class="doors light" id="ways" data-scene="rows">
+  <h2>You only have to decide on the next natural step forward.</h2>
+  <div class="rows">
+    <a class="row" href="https://substack.com/@leoboxem"><h3>Read with me</h3><p>The movement for midlife women who know they are meant for more. Free to join, <u>on Substack</u>.</p></a>
+    <a class="row" href="/authentic-legacy-roadmap-masterclass"><h3>The Authentic Legacy Roadmap™ Masterclass</h3><p>Three free days, live. Monday 25, Tuesday 26 and Wednesday 27 January 2027. Your why, your who and your what. <u>Opening soon</u>.</p></a>
+    <div class="row"><h3>Remember by Design™</h3><p>The group programme. Your blueprint is not a formula to impose. It is something to discover.</p></div>
+    <div class="row"><h3>The MasterVessel™</h3><p>The signature programme. Your next level of success asks you to become the woman who can hold it.</p></div>
+    <div class="row"><h3>The Field</h3><p>Private bespoke mentorship for female leaders. In my field, you have access to my ears and my eyes.</p></div>
+  </div>
+</section>
+
+<section class="close dark" data-scene="out">
+  <img src="/home/path.jpg" alt="" loading="lazy">
+  <div class="in">
+    <p class="say">Hey, wake up. You are here for a reason and it’s up to you to do it.</p>
+    <h2 class="huge">It’s your life, your journey, your choice.</h2>
+    <a class="go" href="/call">Talk with Leo</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="/home/logo.png" alt="Remember Your Future">
+  <p>Leo Boxem · Mallorca, Spain</p>
+  <p><a href="/retreat">Retreat</a><a href="https://app.helloaudio.fm/feed/2eb98fa1-1d6e-4e68-b8cf-1ff417c66ce4/signup">Podcast</a><a href="mailto:leo@leoboxem.com">leo@leoboxem.com</a></p>
+  <p>© 2026 Leontine Boxem, Remember Your Future™</p>
+</footer>
+
+<script>
+/* FIVE GOLD STRINGS: her music.
+   Each scene is a shape the same five strings can take. at(g,u,i): u runs along string i (0 to 1).
+   On a computer the strings glide from scene to scene. On a phone each scene has its own space (.stage).
+   Crossing a string with mouse or finger plucks it. Sound only after the button. */
+{
+const cv=document.getElementById('strings'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=[...document.querySelectorAll('[data-scene]')],band=document.querySelector('.band'),rows=[...document.querySelectorAll('.row')];
+const {sin,cos,PI,min,max,abs,exp}=Math,N=5,M=110,mix=(a,b,k)=>a+(b-a)*k,cl=x=>x<0?0:x>1?1:x,ease=x=>(x=cl(x),x*x*(3-2*x));
+const GOLD=[213,183,120],ANT=[168,121,62];
+let W,H,D,phone,t=0,last=0,now=null,raf=0,lines=[],ring=Array(N).fill(-99);
+const amp=Array(N).fill(0);
+
+const R=e=>e.getBoundingClientRect();
+function side(el){
+ if(phone){const r=R(el.classList.contains('step')?band:el.querySelector('.stage'));return{x:W/2,y:r.top+r.height*.53,R:min(W*.39,r.height*.4),top:r.top,end:r.bottom,l:-9,r:W+9}}
+ return{x:W*.74,y:H*.52,R:min(W*.2,H*.36),l:W*.53,r:W+9}}
+function full(el){const r=R(el);return{x:W/2,y:r.top+r.height/2,R:H*.3,top:r.top,end:r.bottom,l:-9,r:W+9,box:r}}
+const across=(g,u)=>mix(g.l,g.r,u);
+
+const T=[[-.9,.62],[0,-.92],[.9,.62]],I=[[-.45,-.15],[.45,-.15],[0,.62]];
+function step(n){return{gold:1,box:side,at(g,u,i){
+  const place=i<n||n===3;
+  if(!place)return[across(g,u),g.y+g.R*(.86+(i-n)*.075)+sin(u*7+i+t*.6)*g.R*.025];
+  if(i<3){const a=T[i],b=T[(i+1)%3];return[g.x+mix(a[0],b[0],u)*g.R,g.y+mix(a[1],b[1],u)*g.R]}
+  if(i===3){const k=u*2.9999,s=k|0,a=I[s],b=I[(s+1)%3];return[g.x+mix(a[0],b[0],k-s)*g.R,g.y+mix(a[1],b[1],k-s)*g.R]}
+  const q=u*2*PI;return[g.x+cos(q)*g.R*.17,g.y+g.R*.11+sin(q)*g.R*.17]},
+  dot:i=>i<3?0:.5,da:i=>i<n?1:0}}
+const S={
+ stave:{gold:1,box(el){const r=R(phone?el.querySelector('.stage'):el);return phone?{x:W/2,y:r.top+r.height*.5,R:H*.1,top:r.top,end:r.bottom,l:-9,r:W+9}:{x:W/2,y:r.bottom-r.height*.12,R:H*.11,l:-9,r:W+9}},
+  at:(g,u,i)=>[across(g,u),g.y+(i-2)*g.R*.27+(sin(u*5+t*.35)*.35+sin(u*9-t*.22)*.12)*g.R],
+  dot:i=>[.1,.36,.2,.48,.29][i]},
+ tangle:{gold:0,a:.75,box:side,
+  at(g,u,i){const a=u*2*PI,s=t*.07;return[g.x+g.R*.86*sin(a*(2+i%2)+i*1.3+s)*(.72+.28*sin(a*3+i)),g.y+g.R*.86*cos(a*(3-i%2)+i*.9-s)*(.75+.25*cos(a*2+i*2))]},
+  dot:i=>.13+i*.17,da:()=>.55},
+ open:{gold:1,box:side,
+  at(g,u,i){const k=i-2;return[g.x+k*g.R*.5*u**1.5+sin(u*4+t*.7+i)*g.R*.05*u,g.y+g.R-u*g.R*(2-.12*abs(k))]},dot:()=>1},
+ one:step(1),two:step(2),three:step(3),
+ infinity:{gold:0,box:side,words:1,
+  at(g,u,i){const a=u*2*PI,s=g.R*(phone?.88:.86)*(.86+i*.075),d=1+sin(a)**2;return[g.x+s*cos(a)/d*1.12,g.y+s*sin(a)*cos(a)/d*1.35]},
+  dot:i=>(t*.045+i*.2)%1},
+ wave:{gold:1,box:full,
+  at(g,u,i){const up=i<2,q=g.text;const y=up?q.top-H*(phone?.055:.07)-(1-i)*H*.045:q.bottom+H*(phone?.05:.06)+(i-2)*H*.045;
+   return[across(g,u),y+sin(u*(phone?6:11)+t*(up?.9:-1)+i*.5)*H*.026*sin(u*PI)]},
+  dot:i=>[.2,.72,.33,.61,.83][i]},
+ edge:{gold:1,off:1,box:full,at:(g,u,i)=>[W*.42+(i-2)*7,mix(g.top,g.end,u)],dot:()=>.5,da:()=>0},
+ song:{gold:1,box:side,
+  at:(g,u,i)=>[across(g,u),g.y+(i-2)*g.R*.2+(sin(u*6+t*.5)*.3+sin(u*11-t*.3)*.1)*g.R*min(1,u*3+(phone?1:0))],
+  dot:i=>[.24,.62,.42,.86,.72][i]},
+ rows:{gold:1,box:full,at(g,u,i){const r=g.rows[i];return[mix(r.left,r.right,u),r.top]},dot:()=>0},
+ out:{gold:0,box:full,tri:1,
+  at(g,u,i){const k=(i/N+t*.05)%1,q=PI+u*PI;return[g.x+cos(q)*W*(phone?1:.62)*k,g.src+sin(q)*g.h*k]},
+  la(i){const k=(i/N+t*.05)%1;return cl(k*6)*cl((1-k)*3)},dot:()=>.5,da:()=>0}};
+const flat=(g,u,i)=>[across(g,u),g.y+(i-2)*g.R*.12];
+
+function geo(el){const g=S[el.dataset.scene].box(el);
+ if(el.dataset.scene==='wave')g.text=R(el.firstElementChild);
+ if(el.dataset.scene==='rows')g.rows=rows.map(R);
+ if(el.dataset.scene==='out'){g.src=g.end-H*.1;g.h=max(60,g.src-R(el.querySelector('.go')).bottom-24)}
+ return g}
+const rgb=k=>'rgb('+ANT.map((a,i)=>Math.round(mix(GOLD[i],a,k)))+')';
+
+/* one drawing of the five strings: from shape A to shape B, k on the way */
+function paint(A,ga,B,gb,k,alpha){
+ const pa=A.at||A,col=rgb(mix(A.gold??B.gold,B.gold,k));
+ c.lineJoin=c.lineCap='round';c.strokeStyle=c.fillStyle=col;
+ for(let i=0;i<N;i++){
+  const p=[],la=alpha*mix((A.la?.(i)??1)*(A.a??1),(B.la?.(i)??1)*(B.a??1),k);
+  const at=u=>{const a=k<.999?pa(ga,u,i):null,b=k>.001?B.at(gb,u,i):null;return a&&b?[mix(a[0],b[0],k),mix(a[1],b[1],k)]:a||b};
+  for(let m=0;m<=M;m++)p.push(at(m/M));
+  lines.push({i,p});
+  const reach=min(1,(phone?W:H)/700);
+  for(let s=-1;s<2;s++){
+   c.beginPath();
+   for(let m=0;m<=M;m++){
+    const u=m/M,q=p[m],a=p[max(0,m-1)],b=p[min(M,m+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+    const v=amp[i]*reach*(sin(PI*u)*cos(t*(26+i*3)+s*.9)+.35*sin(2*PI*u)*cos(t*47+s))+s*1.7*sin(PI*u);
+    m?c.lineTo(q[0]-dy/l*v,q[1]+dx/l*v):c.moveTo(q[0]-dy/l*v,q[1]+dx/l*v)}
+   c.globalAlpha=la*(s?.5:1);c.lineWidth=s?.9:1.7;c.stroke()}
+  const da=alpha*mix(A.da?.(i)??(A.at?1:0),B.da?.(i)??1,k);
+  if(da>.02){const f=k<.5&&A.dot?A.dot(i):B.dot(i),h=A.dot?at0(A,ga,i):null,b=B.at(gb,B.dot(i),i),q=h?[mix(h[0],b[0],k),mix(h[1],b[1],k)]:at(f);
+   c.globalAlpha=da;c.beginPath();c.arc(q[0],q[1],phone?5.5:7,0,7);c.fill();
+   const e=t-ring[i];if(e<1.1){c.globalAlpha=da*(1-e/1.1);c.lineWidth=1.3;c.beginPath();c.arc(q[0],q[1],9+e*34,0,7);c.stroke()}}}
+ const wo=B.words?ease((k-.6)/.4):A.words?ease((.4-k)/.4):0;
+ if(wo>.01){const g=B.words?gb:ga,z=phone?14:min(20,W*.0135),x=g.R*.5;c.globalAlpha=wo*alpha;c.fillStyle='#FDF7F5';c.textAlign='center';c.font='600 '+z+'px "League Spartan"';
+  [[-x,'inner','alignment'],[x,'outer','expression']].forEach(w=>{c.fillText(w[1],g.x+w[0],g.y-1);c.fillText(w[2],g.x+w[0],g.y+z*1.05)})}
+ if(B.tri){const g=gb,r=phone?30:42;c.globalAlpha=alpha*ease((k-.4)/.6);c.lineWidth=1.8;c.beginPath();T.forEach((q,i)=>c[i?'lineTo':'moveTo'](g.x+q[0]*r,g.src+q[1]*r-r*.3));c.closePath();c.stroke();T.forEach(q=>{c.beginPath();c.arc(g.x+q[0]*r,g.src+q[1]*r-r*.3,4.5,0,7);c.fill()})}
+}
+const at0=(A,g,i)=>A.at(g,A.dot(i),i);
+
+function wide(dt){
+ let goal=0;els.forEach((e,i)=>{if(i){const k=ease((H*.78-R(e).top)/(H*.6));if(k>0)goal=i-1+k}});
+ if(now===null||calm||abs(goal-now)>1.6)now=goal;else now+=(goal-now)*(1-exp(-dt*7));
+ const i=min(els.length-1,Math.floor(now)),j=min(els.length-1,i+1),A=S[els[i].dataset.scene],B=S[els[j].dataset.scene];
+ /* where the strings have to pass over words, they fade out and come back in their new shape */
+ const k=now-i,clear=A.box!==side||B.box!==side;
+ paint(A,geo(els[i]),B,geo(els[j]),k,clear?ease(abs(2*k-1)*2.2-1.2):1)}
+function small(){
+ const steps=els.filter(e=>e.classList.contains('step'));
+ els.forEach(e=>{
+  const A=S[e.dataset.scene];if(A.off||e.classList.contains('step'))return;
+  const g=geo(e);if(g.end<0||g.top>H)return;
+  c.save();c.beginPath();c.rect(0,g.top,W,g.end-g.top);c.clip();
+  const seen=g.rows?g.rows[0].top:g.src?R(e.querySelector('.go')).bottom:g.text?g.text.top:g.top;
+  paint(flat,g,A,g,e.dataset.scene==='stave'?1:ease((H*.95-seen)/(H*.55)),1);c.restore()});
+ const g=geo(steps[0]);if(g.end>0&&g.top<H){
+  let p=ease((H*.8-g.top)/(H*.5));if(p<1){paint(flat,g,S.one,g,p*ease((H*.9-R(steps[0]).top)/(H*.3)),1);return}
+  const tops=steps.map(e=>ease((H*.86-R(e).top)/(H*.24)));
+  if(tops[2]>0)paint(S.two,g,S.three,g,tops[2],1);else if(tops[1]>0)paint(S.one,g,S.two,g,tops[1],1);else paint(flat,g,S.one,g,tops[0],1)}}
+
+let beat='';
+function frame(ms){raf=0;const s=ms/1000,dt=min(.05,s-last);last=s;if(!calm)t+=dt;
+ for(let i=0;i<N;i++)amp[i]*=exp(-dt*2.1);
+ c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);lines=[];
+ phone?small():wide(dt);c.globalAlpha=1;
+ /* arriving in a new scene lets a string sound, without noise unless she asked for it */
+ let here='';els.forEach(e=>{const r=R(e);if(r.top<H*.5&&r.bottom>H*.5)here=e.dataset.scene});
+ if(here&&here!==beat){if(beat)({one:[0],two:[1],three:[0,1,2,3,4],wave:[0,1,2,3,4],out:[0,2,4],open:[2,4]}[here]||[]).forEach((n,k)=>setTimeout(()=>pluck(n,13),k*110));beat=here}
+ if(!calm&&!document.hidden)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+function size(){W=document.documentElement.clientWidth;H=innerHeight;D=min(2,devicePixelRatio||1);phone=W<=960;cv.width=W*D;cv.height=H*D;wake()}
+
+/* sound: a plucked string, five notes that always sound good together */
+const HZ=[146.83,220,293.66,369.99,440],sb=document.getElementById('sound');let ac=null,on=false,buf=[];
+function note(i,f){if(!on||!ac)return;
+ if(!buf[i]){const sr=ac.sampleRate,L=sr*3|0,b=ac.createBuffer(1,L,sr),d=b.getChannelData(0),P=Math.round(sr/HZ[i]);let s=0;
+  for(let n=0;n<P;n++){s=s*.55+(Math.random()*2-1)*.45;d[n]=s}
+  for(let n=P;n<L;n++)d[n]=.4985*(d[n-P]+d[n-P+(n>P?-1:0)]);
+  for(let n=0;n<L;n++)d[n]*=min(1,n/90)*(1-n/L);buf[i]=b}
+ const q=ac.createBufferSource(),v=ac.createGain();q.buffer=buf[i];v.gain.value=.55*f;q.connect(v).connect(ac.destination);q.start()}
+function pluck(i,f=18){if(t-ring[i]<.12&&!calm)return;amp[i]=calm?0:max(amp[i],f);ring[i]=t;note(i,f/18);wake()}
+sb.onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();on=!on;sb.setAttribute('aria-pressed',on);sb.lastElementChild.textContent=on?'Sound is on':'Play with sound';if(on)[0,1,2,3,4].forEach((n,k)=>setTimeout(()=>pluck(n),k*130))};
+
+/* did the finger or mouse cross a string? */
+let pp=null;const cross=(a,b,p,q)=>{const o=(x,y,z)=>(y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0]);return o(a,b,p)*o(a,b,q)<0&&o(p,q,a)*o(p,q,b)<0};
+function move(x,y){const q=[x,y];if(pp&&Math.hypot(x-pp[0],y-pp[1])<400)for(const l of lines)for(let m=0;m<M;m++)if(cross(pp,q,l.p[m],l.p[m+1])){pluck(l.i);break}pp=q}
+addEventListener('mousemove',e=>move(e.clientX,e.clientY),{passive:true});
+addEventListener('touchstart',e=>{const p=e.touches[0];pp=null;near(p.clientX,p.clientY)},{passive:true});
+addEventListener('touchmove',e=>{const p=e.touches[0];move(p.clientX,p.clientY)},{passive:true});
+function near(x,y){let b=26,n=-1;for(const l of lines)for(const p of l.p){const d=Math.hypot(p[0]-x,p[1]-y);if(d<b){b=d;n=l.i}}if(n>=0)pluck(n);pp=[x,y]}
+rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>pluck(i));r.addEventListener('focus',()=>pluck(i))});
+addEventListener('resize',size);addEventListener('scroll',()=>{document.body.classList.toggle('away',scrollY>H*.4);wake()},{passive:true});document.addEventListener('visibilitychange',wake);document.fonts?.ready.then(wake);
+size();
+}
+</script>
 </body>
 </html>
