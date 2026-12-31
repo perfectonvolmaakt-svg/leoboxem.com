@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Field | Private bespoke mentorship with Leo Boxem</title>
+<meta name="description" content="Private bespoke mentorship for female leaders. In my field, you have access to my ears and my eyes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leo Boxem · Remember Your Future™">
+<meta property="og:title" content="The Field | Private bespoke mentorship with Leo Boxem">
+<meta property="og:description" content="Private bespoke mentorship for female leaders. In my field, you have access to my ears and my eyes.">
+<meta property="og:image" content="https://www.leoboxem.com/mentorship/talk.jpg">
+<meta property="og:url" content="https://www.leoboxem.com/mentorship">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/images/ryf-favicon.png">
+<style>
+@font-face{font-family:'League Spartan';font-weight:100 900;font-display:swap;src:url(/home/spartan.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(/home/mont.woff2) format('woff2')}
+@font-face{font-family:Gistesy;font-display:swap;src:url(/fonts/Gistesy.ttf) format('truetype')}
+/* Colours: RYF Visual Identity V1 */
+:root{--pink:#FDF7F5;--ivory:#F7F2EB;--blush:#E7D5CB;--ink:#382820;--gold:#D5B778;--antique:#A8793E;--red:#CE4121;--earth:#8D4215;--edge:8vw;--bold:'League Spartan',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font:400 20px/1.7 Montserrat,sans-serif;color:var(--ink);background:var(--pink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+p{text-wrap:pretty}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+h1,h2,.say,.big{font-family:var(--bold);letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:600;font-size:clamp(82px,14.5vw,240px);line-height:.86;letter-spacing:-.05em}
+h2{font-weight:600;font-size:clamp(38px,4.5vw,72px);line-height:1.02}
+.say{font-weight:500;font-size:clamp(25px,2.2vw,34px);line-height:1.24;letter-spacing:-.012em}
+.in>*+p{margin-top:1.15em}
+.in>h2+p{margin-top:1.3em}
+.script{font-family:Gistesy,cursive;font-size:clamp(58px,7vw,112px);line-height:1.15;color:var(--antique)}
+
+.hero{min-height:100svh;padding:clamp(64px,11vh,120px) var(--edge) 0}
+.hero .kind{font-family:var(--bold);font-weight:500;font-size:clamp(19px,1.6vw,24px);line-height:1.3;margin-bottom:22px}
+.hero .say{max-width:21em;margin-top:26px}
+
+section{position:relative}
+.side{min-height:165vh;display:flex;align-items:center}
+.side .in{width:min(540px,38vw);margin-left:var(--edge)}
+.stage{display:none}
+
+.split{display:grid;grid-template-columns:1fr 50vw;align-items:center;min-height:112vh;background:var(--ivory)}
+.split .in{margin:12vh 5vw 12vh var(--edge)}
+.split img{width:100%;height:100%;object-fit:cover}
+.big{font-weight:600;font-size:clamp(42px,4.3vw,72px);line-height:1.04}
+.big span{display:block}
+
+.held{min-height:180vh;display:grid;place-items:center;text-align:center;padding:0 24px}
+.held .in{width:min(620px,100%)}
+.night .in{width:min(1000px,100%)}
+.night .big{font-size:clamp(46px,7.4vw,124px);line-height:.98}
+.night p:not(.big){max-width:31em;margin-inline:auto}
+.night .say{max-width:20em!important}
+
+.access{background:var(--ivory);padding:17vh var(--edge) 19vh;text-align:center}
+.access .big{max-width:15em;margin:0 auto;font-size:clamp(42px,6vw,100px)}
+.you{display:block;font-size:2.5em;line-height:.8;letter-spacing:-.05em;margin-top:.04em}
+.shift{background:var(--pink)}
+.shift ul,.offer dl{list-style:none;margin-top:36px}
+.shift li{border-top:1px solid var(--gold);padding:17px 0 15px;font-family:var(--bold);font-weight:500;font-size:clamp(21px,1.6vw,25px);line-height:1.28}
+.offer{background:var(--ivory);padding:18vh var(--edge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30vw);gap:8vw;align-items:center}
+.offer dl>div{border-top:1px solid var(--gold);padding:22px 0 20px;display:grid;grid-template-columns:10.5em 1fr;gap:24px;align-items:baseline}
+.offer dt{font-family:var(--bold);font-weight:600;font-size:23px;line-height:1.2}
+.offer dd{font-size:18px;line-height:1.6}
+.offer img{width:100%}
+
+.close{min-height:135vh;padding:20vh 24px 0;text-align:center}
+.close .in{width:min(820px,100%);margin:0 auto}
+.go{display:inline-block;margin-top:38px;padding:23px 42px 19px;border-radius:3px;background:var(--red);color:#fff;font:600 21px/1.2 var(--bold);text-decoration:none;transition:background-color .2s}
+.go:hover{background:var(--earth)}
+a:focus-visible{outline:3px solid var(--antique);outline-offset:4px}
+footer{text-align:center;padding:56px 24px 48px;font-size:16px;background:var(--pink)}
+footer img{width:110px;margin:0 auto 18px}
+footer a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:4px}
+
+@media(max-width:60rem){
+ :root{--edge:24px}
+ body{font-size:19px;line-height:1.62}
+ .hero{padding-top:52px;padding-bottom:200px}
+ h1{font-size:clamp(66px,21.5vw,150px)}
+ .side{display:block;min-height:0;padding-bottom:12vh}
+ .side .in{width:auto;max-width:600px;margin:0 24px}
+ .stage{display:block;height:56svh}
+ .split{display:flex;flex-direction:column;min-height:0}
+ .split img{height:auto;aspect-ratio:4/5}
+ .split .in{margin:60px 24px 68px;align-self:stretch}
+ .held{min-height:150svh}
+ .offer{display:block;padding:76px 24px}
+ .offer dl>div{grid-template-columns:1fr;gap:6px}
+ .offer img{margin-top:52px}
+ .close{min-height:125svh;padding-top:16vh}
+}
+[data-hands] .held:not(.night){display:block;min-height:290vh}
+[data-hands] .held:not(.night) .in{position:sticky;top:36vh;margin:0 auto;padding-top:0}
+[data-hands] .held:not(.night)::before{content:'';display:block;height:36vh}
+@media(max-width:60rem){[data-hands] .held:not(.night) .in{width:min(560px,84%)}[data-hands] .held:not(.night) h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.go{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="hero" data-scene="open">
+  <p class="kind">Private bespoke mentorship for female leaders</p>
+  <h1>The Field</h1>
+  <p class="say">You don’t have to spend years circling around what you already know isn’t working.</p>
+</header>
+
+<main>
+<section class="side" data-scene="circling">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>From the outside, you look successful.</h2>
+    <p>You have built the career, the expertise and the recognition. You carry significant responsibility. And you still have fire, ambition and truth within you.</p>
+    <p>But some part of your role, the way you work or the way you relate to yourself and others is costing you too much.</p>
+    <p class="say">You no longer want to pay the same personal price for your success.</p>
+  </div>
+</section>
+
+<section class="split" data-scene="none">
+  <div class="in">
+    <p>You don’t need another leadership course, model or framework.</p>
+    <p>You need the right person. Someone who can really see, hear and hold you and your desires.</p>
+    <p class="big"><span>I hear you.</span> <span>I see you.</span> <span>I see through you.</span></p>
+    <p class="say">And I give you exactly what you need, not what you ask for. A bit painful sometimes, but always honest and helpful.</p>
+  </div>
+  <img src="/mentorship/sea.jpg" alt="Leo Boxem by the sea, looking straight at you" width="1360" height="1700">
+</section>
+
+<section class="access" data-scene="none">
+  <p class="big">In my field, you have access to my ears and my eyes.</p>
+</section>
+
+<section class="side" data-scene="hear">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>I hear what is not being said.</h2>
+    <p>The thing you don’t say out loud, but that is causing you to stay stuck.</p>
+    <p>I listen deeply, without handing you another standard solution.</p>
+  </div>
+</section>
+
+<section class="side" data-scene="beneath">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>I see what is moving under the surface.</h2>
+    <p>What you can’t see yet, but what is causing the triggers. The patterns of adapting, accommodating and taking care of everyone else.</p>
+    <p>What is yours to carry, and what is not.</p>
+  </div>
+</section>
+
+<section class="side" data-scene="blueprint">
+  <div class="stage"></div>
+  <div class="in">
+    <h2>I see your whole blueprint.</h2>
+    <p>The structure of your darkest things, your shadows and your greatest greatness. I see it in my mind’s eye, so I can speak from there and translate it into simple language for you.</p>
+  </div>
+</section>
+
+<section class="held" data-scene="hold">
+  <div class="in">
+    <h2>And I hold the space around you.</h2>
+    <p>Like an elastic band. Wider, more focused and more intentional than you can hold for yourself.</p>
+  </div>
+</section>
+
+<section class="held night" data-scene="night">
+  <div class="in">
+    <p class="big">Day and night. Weekday and weekend.</p>
+    <p>For the whole time we work together, I hold you in my energy field, whether we have an appointment or not. Six months with me is six months in my field.</p>
+    <p class="say">The field has clear boundaries. That is why there is so much space inside.</p>
+    <p>And that is why I don’t work by the hour.</p>
+  </div>
+</section>
+
+<section class="split shift" data-scene="none">
+  <div class="in">
+    <h2>What becomes possible</h2>
+    <ul>
+      <li>You trust yourself again, and you know what you really want.</li>
+      <li>You have a different relationship with responsibility and boundaries.</li>
+      <li>You have more freedom to express your truth.</li>
+      <li>Who you are and how you lead come into alignment.</li>
+      <li>You step into your next level without abandoning yourself.</li>
+    </ul>
+  </div>
+  <img src="/mentorship/talk.jpg" alt="Leo listening closely to a woman across the table" width="1360" height="1700" loading="lazy">
+</section>
+
+<section class="offer" data-scene="none">
+  <div>
+    <h2>Shaped around <span class="you">you</span></h2>
+    <p style="margin-top:1.3em;max-width:32em">The Field is a personal mentoring relationship with the whole of you, not just your professional role. I am your mentor, confidence partner, truth-teller, mirror and biggest cheerleader.</p>
+    <dl>
+      <div><dt>Six months</dt><dd>A private, bespoke mentorship. You and me.</dd></div>
+      <div><dt>Every month</dt><dd>We gather, and we work with what is really going on.</dd></div>
+      <div><dt>Remember by Design™</dt><dd>Included as a bonus.</dd></div>
+      <div><dt>My authentic AI tools</dt><dd>You get access to the tools and skills I work with myself.</dd></div>
+    </dl>
+  </div>
+  <img src="/mentorship/labyrinth.jpg" alt="Leo standing in a stone labyrinth on Ibiza, the sea behind the trees" width="1080" height="1350" loading="lazy">
+</section>
+
+<section class="close" data-scene="ripple">
+  <div class="in">
+    <h2>A different way of leading, working and living.</h2>
+    <p class="say">With the freedom to act on what you know is true in life, love and leadership.</p>
+    <a class="go" href="/call" target="_blank" rel="noopener">Talk with Leo</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="/mentorship/logo.png" alt="Remember Your Future" width="110">
+  <p><a href="mailto:leo@leoboxem.com">leo@leoboxem.com</a></p>
+  <p>© Leontine Boxem, Remember Your Future™</p>
+</footer>
+
+<script>
+/* THE FIELD: one field of thin gold lines and one point of light (she).
+   Every scene is a shape the same lines can take. Scrolling glides from one shape to the next.
+   shape(u, v): u runs along a line (0 to 1), v is which line (0 to 1). */
+(function(){
+var cv=document.getElementById('field'),c=cv.getContext('2d'),els=[].slice.call(document.querySelectorAll('[data-scene]'));
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W,H,D,phone,N,M=170,t=0,now=null,raf=0,rects=[];
+var last=0,ptr={x:-999,y:-999,on:0,want:0};
+var cl=function(x){return x<0?0:x>1?1:x},mix=function(a,b,k){return a+(b-a)*k},ease=function(x){x=cl(x);return x*x*(3-2*x)};
+var sin=Math.sin,cos=Math.cos,PI2=Math.PI*2;
+
+/* where the drawing stands: right half on a computer, its own space above the text on a phone */
+function spot(r){
+ if(phone){var h=H*.56;return{x:W/2,y:r.top+h*.54,R:Math.min(W*.4,h*.4),top:r.top,end:r.top+h}}
+ return{x:W*.73,y:H*.5,R:Math.min(W*.205,H*.37),top:-99,end:H+99}
+}
+function whole(r){return{x:W/2,y:H/2,R:H/2,top:-99,end:H+99}}
+function around(r,el){ /* the open space follows the words it holds */
+ var q=el.firstElementChild.getBoundingClientRect();
+ return{x:W/2,y:q.top+q.height/2,w:q.width,h:q.height,top:-99,end:H+99}
+}
+var wide=function(u){return -W*.05+u*W*1.1};
+
+function hold(g,u,v,A,pad){
+ var x=wide(u),dx=(x-g.x)/A,p=Math.exp(-1.7*dx*dx*dx*dx);
+ var b=(g.h/2+pad)*(1+.018*sin(t*.7)),s=v<.5?-1:1,q=Math.abs(v-.5)*2;
+ var far=H*.75,out=Math.pow(q,1.25)*far;
+ return[x,g.y+s*(b*p*(1-q*.35)+out*(1-.25*p)+3)+sin(u*7+v*9+t*.4)*3*q];
+}
+var S={
+ open:{bg:'#FDF7F5',a:.62,box:function(r,el){return{x:W/2,y:Math.max(r.top+Math.max(r.height,H)*(phone?.66:.64),el.lastElementChild.getBoundingClientRect().bottom+64),R:H/2,top:-99,end:H+99}},
+  at:function(g,u,v){var x=wide(u),y=g.y+Math.pow(v,1.7)*H*.46;
+   var wave=function(u){return(sin(u*4.2+v*2.2+t*.22)*.55+sin(u*9-v*5-t*.16)*.25)*H*(.018+.07*v)},hill=wave(u);
+   /* she is there, and the field feels it: rings travel outwards from her */
+   var px=W*(phone?.6:.68),py=g.y+H*.13,d=Math.hypot(x-px,(y+hill-py)*2.7);
+   return[x,y+hill+sin(d/(H*.03)-t*1.3)*H*.0085*Math.exp(-d/(H*.5))]},
+  dot:function(g){return[W*(phone?.6:.68),g.y+H*.13]},line:function(v){return cl(.25+v*3)}},
+ circling:{bg:'#E7D5CB',a:.8,side:1,box:spot,
+  at:function(g,u,v){var a=u*PI2+v*1.4+t*.16*(1-v*.5),r=g.R*(.3+.72*v)*(1+.055*sin(a*2+v*7)+.03*sin(a*3-v*11+t*.3));
+   return[g.x+cos(a)*r+g.R*.05*sin(v*8),g.y+sin(a)*r*.97+g.R*.05*cos(v*6)]},
+  dot:function(g){var a=t*.55,r=g.R*.7;return[g.x+cos(a)*r,g.y+sin(a)*r]}},
+ none:{bg:'#F7F2EB',a:0,box:whole,at:function(g,u,v){return[wide(u),v*H]},dot:function(g){return[W*.7,H*.5]},hide:1},
+ hear:{bg:'#FDF7F5',a:.7,side:1,box:spot,
+  at:function(g,u,v){var x=wide(u),e=(x-g.x)/(g.R*.62),env=Math.exp(-e*e),k=(x-g.x)/g.R;
+   var n=Math.pow(sin(k*4.5+v*21+t*.4)*.7+sin(k*8-v*33-t*.3)*.45,2)*1.1;
+   return[x,g.y+(v-.5)*g.R*1.9-env*n*g.R*.3*(1-Math.abs(v-.5)*.8)]},
+  dot:function(g){return[g.x,g.y+g.R*.02]}},
+ beneath:{bg:'#FDF7F5',a:.66,side:1,box:spot,
+  at:function(g,u,v){var x=wide(u),y0=(v-.42)*g.R*2,dx=(x-g.x)/(g.R*.72),dy=y0/(g.R*.5),d=dx*dx+dy*dy;
+   var z=1/(1+d*d*1.5);
+   return[x,g.y+y0*.86+g.R*.12-z*.72*g.R*(1+.03*sin(t*.8))+sin(u*9+v*5+t*.4)*2]},
+  dot:function(g){return[g.x,g.y+g.R*.02]}},
+ blueprint:{bg:'#F7F2EB',a:.62,side:1,tri:1,box:spot,
+  at:function(g,u,v){var x=wide(u),y0=(v-.5)*g.R*2,z=peak((x-g.x)/g.R,y0/g.R);
+   return[x,g.y+g.R*.12+y0*.8-z*g.R*.5]},
+  dot:function(g){return[g.x,g.y+g.R*.12-g.R*.5+g.R*.8*.127]}},
+ hold:{bg:'#FDF7F5',a:.72,band:1,box:around,at:function(g,u,v){return hold(g,u,v,phone?W*.72:Math.max(W*.44,g.w*.72),phone?58:92)},
+  dot:function(g){return[g.x,g.y-g.h/2-(phone?26:40)]}},
+ night:{bg:'#E7D5CB',a:.8,band:1,box:around,at:function(g,u,v){return hold(g,u,v,phone?W*.95:W*.72,phone?66:112)},
+  dot:function(g){return[g.x,g.y-g.h/2-(phone?30:48)]}},
+ ripple:{bg:'#FDF7F5',a:.62,box:function(r){return{x:W/2,y:r.top+r.height*(phone?.8:.8),R:Math.max(W*.62,H*.6),top:-99,end:H+99}},
+  at:function(g,u,v){var a=u*PI2,k=(v+t*.012)%1,r=g.R*(.03+Math.pow(k,1.25)*1.1);return[g.x+cos(a)*r,g.y+sin(a)*r*.27]},
+  line:function(v){var k=(v+t*.012)%1;return cl(k*9)*cl((1-k)*2.2)},dot:function(g){return[g.x,g.y]}}
+};
+/* Leo's triangle, seen as a height in the field */
+if(document.body.hasAttribute('data-hands')){
+ /* as Leo drew it: waves going out from the words The Field */
+ S.open.box=function(r,el){var h=el.querySelector('h1'),q=document.createRange();q.selectNodeContents(h);q=q.getBoundingClientRect();
+  return phone?{x:W*.13,y:Math.max(r.top+Math.max(r.height,H)*.76,el.lastElementChild.getBoundingClientRect().bottom+H*.17),R:W*1.15,top:-99,end:H+99}:{x:q.right+W*.035,y:q.top+q.height*.5,R:W*.62,top:-99,end:H+99}};
+ S.open.at=function(g,u,v){var k=(v+t*.016)%1,a=(u-.5)*(phone?1.35:1.6)*(1+.22*sin(v*41)),r=g.R*(.05+k);return[g.x+cos(a)*r,g.y+sin(a)*r]};
+ S.open.line=function(v){var k=(v+t*.016)%1;return cl(k*8)*cl((1-k)*1.6)};
+ S.open.dot=function(g){return[g.x,g.y]};S.open.a=.75;
+ /* the elastic between two hands: ten fingertips pull it open while you scroll */
+ S.hold.hands=1;
+ S.hold.box=function(r,el){var g=around(r,el);g.o=calm?1:ease((H*.12-r.top)/(H*.75));g.w=mix(1.5,phone?W*.455:Math.min(W*.35,560),g.o);g.hh=mix(H*.2,Math.max(g.h/2+(phone?74:100),H*.33),g.o);el.firstElementChild.style.opacity=ease((g.o-.6)/.4);return g};
+ S.hold.at=function(g,u,v){var a=u*PI2,ca=cos(a),sa=sin(a),out=v*v*mix(2,H*.34,g.o)+v*mix(1,5,g.o);
+  var x=Math.sign(ca)*Math.pow(Math.abs(ca),.62)*(g.w+out),y=Math.sign(sa)*Math.pow(Math.abs(sa),.62)*(g.hh+out);
+  x*=1+.012*sin(t*.8)*g.o;return[g.x+x,g.y+y]};
+ S.hold.line=function(v){return v<.03?1.5:1-.55*v};S.hold.band=0;
+ S.hold.dot=function(g){return[g.x,g.y-g.h/2-(phone?28:42)]};
+}
+var T=[[-.9,.62],[.9,.62],[0,-.86]],TC=[0,.127];
+function peak(x,y){
+ var m=9;for(var i=0;i<3;i++){var a=T[i],b=T[(i+1)%3],ex=b[0]-a[0],ey=b[1]-a[1],n=(ex*(y-a[1])-ey*(x-a[0])),n0=(ex*(TC[1]-a[1])-ey*(TC[0]-a[0]));m=Math.min(m,n/n0)}
+ return m>0?m:0}
+
+function hex(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function tint(a,b,k){a=hex(a);b=hex(b);return'rgb('+a.map(function(q,i){return Math.round(mix(q,b[i],k))}).join()+')'}
+var shape=function(e){return S[e.dataset.scene]};
+
+function goal(){ /* which scene, and how far on the way to the next */
+ var p=0;for(var i=1;i<els.length;i++){var k=ease(phone?(H*.92-rects[i].top)/(H*.6):(H*.74-rects[i].top)/(H*.55));if(k>0)p=i-1+k}
+ return p}
+
+function draw(){
+ var i=Math.min(els.length-1,Math.floor(now)),j=Math.min(els.length-1,i+1),k=now-i,A=shape(els[i]),B=shape(els[j]);
+ var ga=A.box(rects[i],els[i]),gb=B.box(rects[j],els[j]);
+ /* the photo pages have no drawing of their own: keep the neighbour's shape and let it fade */
+ var Pa=A.hide?B:A,Pb=B.hide?A:B,qa=A.hide?gb:ga,qb=B.hide?ga:gb;
+ document.body.style.background=tint(A.bg,B.bg,k);
+ c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+ var alpha=mix(A.a,B.a,k);if(alpha<.01)return;
+ c.lineJoin='round';c.lineCap='round';
+ var band=mix(A.band||0,B.band||0,k);
+ for(var n=0;n<N;n++){
+  var v=n/(N-1),la=mix(Pa.line?Pa.line(v):1,Pb.line?Pb.line(v):1,k);if(la<.01)continue;
+  var near=1-cl(Math.abs(v-.5)*N/1.6);
+  c.beginPath();
+  for(var m=0;m<=M;m++){
+   var u=m/M,p=k<.999?Pa.at(qa,u,v):null,q=k>.001?Pb.at(qb,u,v):null,x=p&&q?mix(p[0],q[0],k):(p||q)[0],y=p&&q?mix(p[1],q[1],k):(p||q)[1];
+   if(ptr.on>.01){var dx=x-ptr.x,dy=y-ptr.y,f=Math.exp(-(dx*dx+dy*dy)/9000)*ptr.on;y+=Math.tanh(dy/16)*f*22}
+   m?c.lineTo(x,y):c.moveTo(x,y)}
+  c.strokeStyle=n%4===1?'#C39A55':'#A8793E';
+  c.globalAlpha=Math.min(1,alpha*la*(1+band*near*.5));
+  c.lineWidth=.85+band*near*1.25;c.stroke()}
+ /* the triangle itself */
+ var tr=mix(A.tri||0,B.tri||0,k);
+ if(tr>.02){var g=A.tri?ga:gb,e=ease((tr-.45)/.55),pt=function(q){return[g.x+q[0]*g.R,g.y+g.R*.12+q[1]*g.R*.8]},top=[g.x,g.y+g.R*.12+TC[1]*g.R*.8-g.R*.5];
+  c.strokeStyle=c.fillStyle='#A8793E';c.lineWidth=1.5;c.globalAlpha=e;
+  T.forEach(function(a,i){var p=pt(a),q=pt(T[(i+1)%3]);
+   c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(mix(p[0],q[0],e),mix(p[1],q[1],e));c.moveTo(p[0],p[1]);c.lineTo(mix(p[0],top[0],e),mix(p[1],top[1],e));c.stroke();
+   c.beginPath();c.arc(p[0],p[1],4.5,0,7);c.fill()})}
+ /* the ten fingertips, just inside the elastic */
+ var hd=mix(A.hands||0,B.hands||0,k);
+ if(hd>.02){var g=A.hands?ga:gb;c.fillStyle=c.strokeStyle='#A8793E';
+  for(var s=-1;s<2;s+=2)for(var f=0;f<5;f++){var q=(f-2)*.36*mix(.55,1,g.o),X=g.x+s*(g.w*Math.pow(1-Math.pow(Math.abs(q),3.226),.31)-(phone?9:14)),Y=g.y+q*g.hh;
+   c.globalAlpha=hd*ease(g.o*4-.4);c.beginPath();c.arc(X,Y,phone?4:5.5,0,7);c.fill()}}
+ /* let the lines dissolve before they reach the words */
+ c.globalCompositeOperation='destination-out';c.globalAlpha=1;
+ var side=mix(A.hide?B.side||0:A.side||0,B.hide?A.side||0:B.side||0,k),gr;
+ if(!phone&&side>.01){gr=c.createLinearGradient(W*.465,0,W*.62,0);gr.addColorStop(0,'rgba(0,0,0,'+side+')');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,W,H)}
+ if(phone){var a0=mix(qa.top,qb.top,k),a1=mix(qa.end,qb.end,k),F=54;
+  if(a0>-F){gr=c.createLinearGradient(0,a0,0,a0+F);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,W,a0+F)}
+  if(a1<H+F){gr=c.createLinearGradient(0,a1-F,0,a1);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');c.fillStyle=gr;c.fillRect(0,a1-F,W,H-a1+F)}}
+ c.globalCompositeOperation='source-over';
+ /* she */
+ var d0=Pa.dot(qa),d1=Pb.dot(qb),x=mix(d0[0],d1[0],k),y=mix(d0[1],d1[1],k);
+ var seen=1;if(hd>.02)seen=mix(1,ease(((A.hands?ga:gb).o-.6)/.4),hd); /* she appears once the space is open */
+ c.globalAlpha=cl(alpha*1.6)*seen;c.fillStyle='#A8793E';c.beginPath();c.arc(x,y,phone?6:7.5,0,7);c.fill();
+ c.strokeStyle='#A8793E';c.lineWidth=1;c.beginPath();c.arc(x,y,(phone?13:16)+(calm?0:sin(t*1.1)*1.5),0,7);c.stroke();
+}
+function frame(ms){
+ raf=0;var dt=Math.min(.5,ms/1000-last);last=ms/1000;t=calm?0:last;rects=els.map(function(e){return e.getBoundingClientRect()});
+ var g=goal();if(now===null||calm||Math.abs(g-now)>1.6)now=g;else now+=(g-now)*(1-Math.exp(-dt*7));
+ ptr.on+=(ptr.want-ptr.on)*.07;draw();if(!calm&&!document.hidden)wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+function size(){W=document.documentElement.clientWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);phone=W<=960;N=phone?34:46;cv.width=W*D;cv.height=H*D;wake()}
+if(!calm&&matchMedia('(hover:hover)').matches){addEventListener('pointermove',function(e){ptr.x=e.clientX;ptr.y=e.clientY;ptr.want=1},{passive:true});document.addEventListener('pointerleave',function(){ptr.want=0})}
+addEventListener('resize',size);addEventListener('scroll',wake,{passive:true});document.addEventListener('visibilitychange',wake);size();
+})();
+</script>
+</body>
+</html>
