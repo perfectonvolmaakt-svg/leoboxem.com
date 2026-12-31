@@ -26,10 +26,11 @@ video{display:block;width:100%;height:100%;background:#FBF6F3}
 .play svg{width:21cqw;height:21cqw;transition:transform .2s}
 .play:hover svg{transform:scale(1.06)}
 .play[hidden]{display:none}
-.go{display:inline-block;padding:18px 30px 15px;border-radius:3px;background:#CE4121;color:#FDF7F5;text-decoration:none}
+.go{display:inline-block;padding:18px 30px 15px;border-radius:3px;background:#CE4121;color:#FDF7F5;text-decoration:none;transition:opacity 1.2s,background-color .2s}
+.go.wait{opacity:0;visibility:hidden}
 .go:hover{background:#A9562A}
 :focus-visible{outline:3px solid #A8793E;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.play svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.play svg,.go{transition:none}}
 </style>
 </head>
 <body>
@@ -40,9 +41,11 @@ video{display:block;width:100%;height:100%;background:#FBF6F3}
 <a class="go" href="/authentic-legacy-roadmap-masterclass">Join the masterclass</a>
 <script>
 const v=document.querySelector('video'),b=document.querySelector('.play');v.controls=false;b.hidden=false;
+/* a personal wish first: the button only appears after "Love, Leo" (32 s) */
+const g=document.querySelector('.go');g.classList.add('wait');v.ontimeupdate=()=>{if(v.currentTime>32)g.classList.remove('wait')};
 b.onclick=()=>{v.muted=false;v.play()};
 v.onplay=()=>{b.hidden=true;v.controls=true};
-v.onended=()=>{v.load();b.hidden=false;v.controls=false;b.lastElementChild.textContent='Play again'};
+v.onended=()=>{g.classList.remove('wait');v.load();b.hidden=false;v.controls=false;b.lastElementChild.textContent='Play again'};
 </script>
 </body>
 </html>
