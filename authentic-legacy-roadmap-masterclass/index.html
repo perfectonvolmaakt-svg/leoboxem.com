@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Temporary "opening soon" page. The real masterclass page will replace it at this same address. -->
+  <!-- Temporary waitlist page. The real masterclass page will replace it at this same address. -->
   <meta name="robots" content="noindex">
-  <title>The Authentic Legacy Roadmap™ Masterclass is opening soon | Leo Boxem</title>
-  <meta name="description" content="In the meantime, join me on Substack and you’ll be notified immediately once it’s open.">
+  <title>Join the waitlist: The Authentic Legacy Roadmap™ Masterclass | Leo Boxem</title>
+  <meta name="description" content="A 4-day live masterclass. 25, 26, 27 and 29 January 2027. You can join for free.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Leo Boxem · Remember Your Future™">
-  <meta property="og:title" content="The Authentic Legacy Roadmap™ Masterclass is opening soon">
-  <meta property="og:description" content="In the meantime, join me on Substack and you’ll be notified immediately once it’s open.">
+  <meta property="og:title" content="The Authentic Legacy Roadmap™ Masterclass: join the waitlist">
+  <meta property="og:description" content="A 4-day live masterclass. 25, 26, 27 and 29 January 2027. You can join for free.">
   <meta property="og:image" content="https://www.leoboxem.com/authentic-legacy-roadmap-masterclass/images/opens-soon-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,14 +37,28 @@
     <svg class="sky" aria-hidden="true"></svg>
     <div class="in">
       <h1>The Authentic Legacy Roadmap<sup>™</sup> Masterclass</h1>
-      <p class="hand"><span>opening soon</span></p>
+      <p class="hand"><span>join the waitlist</span></p>
       <p class="say date">25, 26, 27 and 29 January 2027</p>
       <p class="say">A 4-day live masterclass.<br>You can join for free.</p>
       <p class="say">Can’t wait to see you.</p>
-      <p class="text">In the meantime, join me on Substack and you’ll be notified immediately once it’s open.</p>
-      <a class="go" href="https://leoboxem.substack.com/">Go to my Substack</a>
+      <form class="join" method="post" action="https://assets.mailerlite.com/jsonp/2894832/forms/208287201612531366/subscribe">
+        <label for="w-name">First name</label>
+        <input id="w-name" name="fields[name]" type="text" autocomplete="given-name" required maxlength="100">
+        <label for="w-email">Email</label>
+        <input id="w-email" name="fields[email]" type="email" autocomplete="email" inputmode="email" required maxlength="190">
+        <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+        <button class="go" type="submit">Put me on the waitlist</button>
+        <p class="wrong" role="alert"></p>
+        <p class="small">I’ll email you about the masterclass. You can unsubscribe at any time.</p>
+      </form>
+      <div class="done" hidden tabindex="-1">
+        <p class="say">You’re on the waitlist.</p>
+        <p class="text">You’ll be the first to know when the doors open.</p>
+        <a class="more" href="https://leoboxem.substack.com/">In the meantime, read with me on Substack</a>
+      </div>
     </div>
   </main>
   <script src="/authentic-legacy-roadmap-masterclass/opens-soon.js"></script>
+  <script src="/authentic-legacy-roadmap-masterclass/waitlist.js"></script>
 </body>
 </html>
