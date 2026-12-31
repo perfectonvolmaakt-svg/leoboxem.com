@@ -41,7 +41,7 @@ section{position:relative}
 .light{background:var(--pink)}
 .stage{display:none}
 
-.top{position:absolute;z-index:4;left:var(--edge);top:34px;display:flex;gap:34px;align-items:baseline;font:600 18px/1.2 var(--bold)}
+.top{position:absolute;z-index:4;left:var(--edge);top:34px;display:flex;gap:clamp(16px,2vw,34px);white-space:nowrap;align-items:baseline;font:600 18px/1.2 var(--bold)}
 .top b{font-size:22px;margin-right:12px}
 .top a,footer a{color:inherit;text-decoration-color:var(--antique);text-underline-offset:6px;text-decoration-thickness:1px}
 .top a{padding:12px 0}
@@ -101,12 +101,14 @@ footer a{display:inline-block;padding:8px 9px}
 #sound span{padding-top:3px}
 #sound[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 
+@media(max-width:88rem){.top{flex-wrap:wrap;row-gap:0;max-width:46vw}.top b{flex:0 0 100%}.hero .in{margin-top:140px}}
 @media(max-width:60rem){
+ .top{max-width:none}
  :root{--edge:24px}
  body{font-size:18.5px;line-height:1.6}
- .top{gap:20px;top:18px;right:24px;justify-content:space-between}.top b{font-size:clamp(16px,5vw,20px);margin:0;white-space:nowrap}.top a{display:none}.top a:last-child{display:block}
+ .top{flex-wrap:wrap;gap:0 18px;top:22px;right:12px;font-size:16px}.top b{flex:0 0 100%;font-size:20px;margin:0}
  .hero{display:block;min-height:0}
- .hero .in{margin:0 24px;padding-top:92px}
+ .hero .in{margin:0 24px;padding-top:122px}
  .hero .sub{font-size:18px}
  .hero figure{height:112vw;max-height:900px}
  .hero .stage{height:25svh}
@@ -130,6 +132,7 @@ footer a{display:inline-block;padding:8px 9px}
  #sound{right:14px;bottom:14px}
  .away #sound{width:48px;padding:0;justify-content:center;border-radius:50%}.away #sound span{display:none}
 }
+@media(max-width:23rem){.hero .in{padding-top:165px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
 </style>
 </head>
@@ -138,7 +141,7 @@ footer a{display:inline-block;padding:8px 9px}
 <button id="sound" type="button" aria-pressed="false" aria-label="Play with sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg><span>Play with sound</span></button>
 
 <header class="hero" data-scene="stave">
-  <nav class="top" aria-label="Main"><b>Remember Your Future™</b><a href="#work">The work</a><a href="#leo">Leo</a><a href="#ways">Ways in</a><a href="/authentic-legacy-roadmap-masterclass">Masterclass</a></nav>
+  <nav class="top" aria-label="Main"><b>Remember Your Future™</b><a href="/authentic-legacy-roadmap-masterclass">Start here</a><a href="#leo">About Leo</a><a href="/retreat">Retreat</a><a href="/call">Book your call</a></nav>
   <div class="in">
     <h1>There is music inside you that is not meant to remain inside.</h1>
     <p class="sub">I’m Leo Boxem. I help ambitious women in midlife find and activate their true purpose and build an Authentic Legacy™ that is meaningful, profitable and worth living every day.</p>
@@ -238,7 +241,7 @@ footer a{display:inline-block;padding:8px 9px}
 <footer>
   <img src="/home/logo.png" alt="Remember Your Future">
   <p>Leo Boxem · Mallorca, Spain</p>
-  <p><a href="/retreat">Retreat</a><a href="https://app.helloaudio.fm/feed/2eb98fa1-1d6e-4e68-b8cf-1ff417c66ce4/signup">Podcast</a><a href="mailto:leo@leoboxem.com">leo@leoboxem.com</a></p>
+  <p><a href="/retreat">Retreat</a><a href="mailto:leo@leoboxem.com">leo@leoboxem.com</a></p>
   <p>© 2026 Leontine Boxem, Remember Your Future™</p>
 </footer>
 
