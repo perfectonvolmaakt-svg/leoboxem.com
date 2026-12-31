@@ -72,6 +72,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--antique);outline-of
 .split img{width:100%;height:100%;object-fit:cover}
 .split .in{margin:14vh var(--edge) 14vh 7vw;max-width:620px}
 
+.bio{display:grid;grid-template-columns:42vw 1fr;align-items:start;padding:4vh 0 18vh}
+.bio h2{position:sticky;top:18vh;padding:0 4vw 0 var(--edge);font-size:clamp(34px,3.7vw,60px)}
+.bio ul{list-style:none;margin:0 var(--edge) 0 7vw;max-width:620px}
+.bio li{position:relative;padding-left:30px;font-size:19px;line-height:1.55}.bio li+li{margin-top:1.05em}
+.bio li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--antique)}
+
 .voices{padding:18vh 0}
 .voices .in{width:min(560px,40vw);margin-left:var(--edge)}
 blockquote{margin-top:62px}
@@ -83,7 +89,7 @@ cite{display:block;margin-top:14px;font-style:normal;font-size:17px}
 .rows{margin-top:80px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:baseline;padding:44px 0 46px;color:inherit;text-decoration:none}
 .row h3{font-weight:600;font-size:clamp(30px,3.3vw,54px);line-height:1.02}
-.row p{font-size:19px;line-height:1.55}
+.row p{font-size:19px;line-height:1.55}.row p b{display:inline-block;margin-top:.7em;font-weight:600}
 .row u{text-decoration-color:var(--antique);text-underline-offset:6px;text-decoration-thickness:1px}
 
 .close{min-height:135vh;padding:20vh 24px 0;text-align:center;overflow:clip}
@@ -94,7 +100,7 @@ cite{display:block;margin-top:14px;font-style:normal;font-size:17px}
 .close .go{margin-top:52px}
 footer{text-align:center;padding:64px 24px 100px;font-size:16px}
 footer img{width:110px;margin:0 auto 18px}
-footer p+p{margin-top:8px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;max-width:760px;margin:16px auto}
 footer a{display:inline-block;padding:8px 9px}
 
 #sound{position:fixed;right:22px;bottom:22px;z-index:5;display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid var(--gold);border-radius:3px;background:var(--ink);color:var(--pink);font:600 17px/1.2 var(--bold);cursor:pointer}
@@ -122,6 +128,8 @@ footer a{display:inline-block;padding:8px 9px}
  .split{display:block;min-height:0}
  .split img{height:auto;aspect-ratio:4/5}
  .split .in{margin:60px 24px 76px}
+ .bio{display:block;padding:0 24px 90px}.bio h2{position:static;padding:0;font-size:36px}.bio ul{margin:28px 0 0}.bio li{font-size:18px}
+ footer nav{flex-direction:column;gap:2px}
  .voices{padding:12px 0 80px}.voices .stage{height:40svh}
  .doors{padding:80px 24px 90px}
  .rows{margin-top:52px}
@@ -141,7 +149,7 @@ footer a{display:inline-block;padding:8px 9px}
 <button id="sound" type="button" aria-pressed="false" aria-label="Play with sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg><span>Play with sound</span></button>
 
 <header class="hero" data-scene="stave">
-  <nav class="top" aria-label="Main"><b>Remember Your Future™</b><a href="/authentic-legacy-roadmap-masterclass">Start here</a><a href="#leo">About Leo</a><a href="/retreat">Retreat</a><a href="/call">Book your call</a></nav>
+  <nav class="top" aria-label="Main"><b>Remember Your Future™</b><a href="/authentic-legacy-roadmap-masterclass">Start Here</a><a href="/call">Assess Your Next Chapter</a></nav>
   <div class="in">
     <h1>There is music inside you that is not meant to remain inside.</h1>
     <p class="sub">I’m Leo Boxem. I help ambitious women in midlife find and activate their true purpose and build an Authentic Legacy™ that is meaningful, profitable and worth living every day.</p>
@@ -196,7 +204,8 @@ footer a{display:inline-block;padding:8px 9px}
   </div>
 </section>
 
-<section class="split light" id="leo" data-scene="edge">
+<div id="leo" data-scene="edge">
+<section class="split light">
   <img src="/home/wild.jpg" alt="Leo Boxem looking straight at you, the wind in her hair" loading="lazy">
   <div class="in">
     <h2>I know the way back&nbsp;— and I still use it.</h2>
@@ -204,8 +213,24 @@ footer a{display:inline-block;padding:8px 9px}
     <p>I work where they meet: deep inner work, embodied power, authentic leadership and tangible success.</p>
     <p>I don’t believe in quick fixes. I believe in honest change. I don’t chit-chat on the surface. I speak about what truly matters, in a light way.</p>
     <p class="say">My life is not the price I pay for my life’s work. Living it is the work. Enjoying it is part of the legacy.</p>
+    <p>That is why my clients and I create an Authentic Legacy™ that is meaningful, profitable, but most of all worth living every day.</p>
   </div>
 </section>
+
+<section class="bio light">
+  <h2>Leontine Boxem (Leo)</h2>
+  <ul>
+    <li>20+ years’ experience as a mentor, healer and creator</li>
+    <li>Helped transform over 4,600 lives and businesses</li>
+    <li>Certified in Psychosynthesis, Human Development, Leadership &amp; Organization Growth, Spiritual Psychology, Systemic Work, Reiki, Human Design and Ignite Her Frequencies™</li>
+    <li>Survivor of acute leukemia, stem cell transplantation, and mental, emotional and sexual abuse. Moved countries with 3 young kids after divorce. Made bold choices with ease to follow her path in life.</li>
+    <li>Born in the Netherlands, lived 7 years in Ibiza, and now living in Mallorca, Spain</li>
+    <li>Loves to touch the hearts and awaken the souls of her listeners and readers, and transform the lives and businesses of her clients</li>
+    <li>Works through private mentoring, group programs, community, talks and in-person retreats</li>
+    <li>Open to collaborating through speaking, guest teaching, or co-creating and writing</li>
+  </ul>
+</section>
+</div>
 
 <section class="voices ivory" data-scene="song">
   <div class="stage"></div>
@@ -221,17 +246,18 @@ footer a{display:inline-block;padding:8px 9px}
   <h2>You only have to decide on the next natural step forward.</h2>
   <div class="rows">
     <a class="row" href="https://substack.com/@leoboxem"><h3>Read with me</h3><p>The movement for midlife women who know they are meant for more. Free to join, <u>on Substack</u>.</p></a>
-    <a class="row" href="/authentic-legacy-roadmap-masterclass"><h3>The Authentic Legacy Roadmap™ Masterclass</h3><p>Three free days, live. Monday 25, Tuesday 26 and Wednesday 27 January 2027. Your why, your who and your what. <u>Opening soon</u>.</p></a>
+    <a class="row" href="/authentic-legacy-roadmap-masterclass"><h3>Create your Authentic Legacy Roadmap™</h3><p>A 4-day free masterclass series to bring you into inner alignment and give you the four essential pieces for the full expression of your life’s work. Not someday, not maybe, but now. The new era is here, and you will be ready for it.<br><b>25, 26, 27 and 29 January 2027.</b> <u>Opening soon</u>.</p></a>
     <div class="row"><h3>Remember by Design™</h3><p>The group programme. Your blueprint is not a formula to impose. It is something to discover.</p></div>
-    <div class="row"><h3>The MasterVessel™</h3><p>The signature programme. Your next level of success asks you to become the woman who can hold it.</p></div>
-    <div class="row"><h3>The Field</h3><p>Private bespoke mentorship for female leaders. In my field, you have access to my ears and my eyes.</p></div>
+    <div class="row"><h3>Enter The Field</h3><p>Private bespoke mentorship for female leaders. In my field, you have access to my ears and my eyes.</p></div>
+    <a class="row" href="/retreat"><h3>Create Space</h3><p>The Be &amp; Becoming Retreat™. Five days in Ibiza to breathe, to listen and to hear what wants to emerge next. <u>New retreats in 2027</u>.</p></a>
+    <div class="row"><h3>Become a MasterVessel™</h3><p>The signature programme. Your next level of success asks you to become the woman who can hold it.</p></div>
   </div>
 </section>
 
 <section class="close dark" data-scene="out">
   <img src="/home/path.jpg" alt="" loading="lazy">
   <div class="in">
-    <p class="say">Hey, wake up. You are here for a reason and it’s up to you to do it.</p>
+    <p class="say">You are here for a reason and it’s up to you to do it.</p>
     <h2 class="huge">It’s your life, your journey, your choice.</h2>
     <a class="go" href="/call">Talk with Leo</a>
   </div>
@@ -241,7 +267,7 @@ footer a{display:inline-block;padding:8px 9px}
 <footer>
   <img src="/home/logo.png" alt="Remember Your Future">
   <p>Leo Boxem · Mallorca, Spain</p>
-  <p><a href="/retreat">Retreat</a><a href="mailto:leo@leoboxem.com">leo@leoboxem.com</a></p>
+  <nav aria-label="Footer"><a href="/authentic-legacy-roadmap-masterclass">Start Here</a><a href="/call">Assess Your Next Chapter</a><a href="#leo">About Leo</a><a href="#ways">Ways to work with me</a><a href="/retreat">Be &amp; Becoming Retreat™</a><a href="https://substack.com/@leoboxem">Substack</a><a href="mailto:leo@leoboxem.com">leo@leoboxem.com</a></nav>
   <p>© 2026 Leontine Boxem, Remember Your Future™</p>
 </footer>
 
@@ -331,6 +357,8 @@ function paint(A,ga,B,gb,k,alpha){
  const wo=B.words?ease((k-.6)/.4):A.words?ease((.4-k)/.4):0;
  if(wo>.01){const g=B.words?gb:ga,z=phone?14:min(20,W*.0135),x=g.R*.5;c.globalAlpha=wo*alpha;c.fillStyle='#FDF7F5';c.textAlign='center';c.font='600 '+z+'px "League Spartan"';
   [[-x,'inner','alignment'],[x,'outer','expression']].forEach(w=>{c.fillText(w[1],g.x+w[0],g.y-1);c.fillText(w[2],g.x+w[0],g.y+z*1.05)})}
+ /* there are five strings and six ways in: the last way gets its own line */
+ for(const[X,g,q]of[[A,ga,1-k],[B,gb,k]])if(X===S.rows&&g&&(A!==B||q)&&q>.02)for(const o of g.rows.slice(N)){c.globalAlpha=alpha*q;c.lineWidth=2.2;c.beginPath();c.moveTo(o.left,o.top);c.lineTo(o.right,o.top);c.stroke();c.beginPath();c.arc(o.left,o.top,phone?5.5:7,0,7);c.fill()}
  if(B.tri){const g=gb,r=phone?30:42;c.globalAlpha=alpha*ease((k-.4)/.6);c.lineWidth=1.8;c.beginPath();T.forEach((q,i)=>c[i?'lineTo':'moveTo'](g.x+q[0]*r,g.src+q[1]*r-r*.3));c.closePath();c.stroke();T.forEach(q=>{c.beginPath();c.arc(g.x+q[0]*r,g.src+q[1]*r-r*.3,4.5,0,7);c.fill()})}
 }
 const at0=(A,g,i)=>A.at(g,A.dot(i),i);
@@ -385,7 +413,7 @@ addEventListener('mousemove',e=>move(e.clientX,e.clientY),{passive:true});
 addEventListener('touchstart',e=>{const p=e.touches[0];pp=null;near(p.clientX,p.clientY)},{passive:true});
 addEventListener('touchmove',e=>{const p=e.touches[0];move(p.clientX,p.clientY)},{passive:true});
 function near(x,y){let b=26,n=-1;for(const l of lines)for(const p of l.p){const d=Math.hypot(p[0]-x,p[1]-y);if(d<b){b=d;n=l.i}}if(n>=0)pluck(n);pp=[x,y]}
-rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>pluck(i));r.addEventListener('focus',()=>pluck(i))});
+rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>pluck(i%N));r.addEventListener('focus',()=>pluck(i%N))});
 addEventListener('resize',size);addEventListener('scroll',()=>{document.body.classList.toggle('away',scrollY>H*.4);wake()},{passive:true});document.addEventListener('visibilitychange',wake);document.fonts?.ready.then(wake);
 size();
 }

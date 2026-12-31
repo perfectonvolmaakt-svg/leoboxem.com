@@ -14,10 +14,12 @@ body { background: var(--deep-espresso); }
 
 .in { position: relative; z-index: 3; width: min(640px, 42vw); margin-left: 7vw; padding: 40px 0; }
 h1 { font-family: var(--f-bold); font-weight: 700; font-size: clamp(38px, 4.3vw, 74px); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
-h1 sup { font-size: .36em; line-height: 0; vertical-align: 1.15em; letter-spacing: 0; }
+h1 sup { font-size: .56em; line-height: 0; vertical-align: .62em; letter-spacing: 0; margin-left: .04em; }
 .hand { font-family: var(--f-script); font-size: clamp(66px, 7.4vw, 124px); line-height: 1.25; color: var(--champagne-gold); margin-top: .04em; }
 .hand span { display: inline-block; padding: .1em .15em; margin: 0 -.15em; }
 .say { font-family: var(--f-bold); font-weight: 600; font-size: clamp(27px, 2.3vw, 38px); line-height: 1.2; letter-spacing: -.015em; margin-top: 6px; }
+.date { color: var(--champagne-gold); }
+.date + .say { margin-top: 14px; }
 .text { font-size: 20px; line-height: 1.6; max-width: 25em; margin: 12px 0 30px; }
 .go { display: inline-block; padding: 24px 40px 20px; border-radius: 3px; background: var(--wtfu-red); color: var(--white); font-family: var(--f-bold); font-weight: 600; font-size: 21px; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .22s; }
 .go:hover { background: var(--dark-earth); }
@@ -32,6 +34,7 @@ a:focus-visible { outline: 3px solid var(--champagne-gold); outline-offset: 4px;
 .js .on .in > * { opacity: 1; transform: none; transition: opacity .7s, transform .8s cubic-bezier(.2, .7, .2, 1), background-color .22s; }
 .js .on .hand span { clip-path: inset(-40% -5% -40% -5%); transition: clip-path 1.5s .45s cubic-bezier(.45, .05, .4, 1); }
 .js .on .say { transition-delay: 1.2s; }
+.js .on .date { transition-delay: 1s; }
 .js .on .text { transition-delay: 1.45s; }
 .js .on .go { transition-delay: .3s, .3s, 0s; }
 
