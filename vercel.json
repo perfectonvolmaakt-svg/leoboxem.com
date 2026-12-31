@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/masterclass", "destination": "/authentic-legacy-roadmap-masterclass/index.html" }
+    {
+      "source": "/masterclass",
+      "destination": "/authentic-legacy-roadmap-masterclass/index.html"
+    },
+    {
+      "source": "/masterclass/",
+      "destination": "/authentic-legacy-roadmap-masterclass/index.html"
+    }
   ]
 }
