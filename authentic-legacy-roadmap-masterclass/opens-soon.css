@@ -1,0 +1,50 @@
+/* "Opening soon": one screen, Leo's photo flowing into the path. Leo's photo itself is never altered, only its edge fades.
+   Colours and fonts come from /brand/ryf-v1.css. The movement is in opens-soon.js.
+   Without JavaScript, or with reduced motion, the page is complete and still. */
+html, body { overflow-x: clip; }
+body { background: var(--deep-espresso); }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; overflow: hidden; color: var(--light-pink); }
+.scene, .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky { z-index: 2; pointer-events: none; fill: none; stroke: var(--champagne-gold); stroke-linecap: round; stroke-linejoin: round; }
+.sky circle[data-dot] { fill: var(--champagne-gold); stroke: none; }
+.scene { background: var(--deep-espresso); overflow: hidden; }
+.path { position: absolute; left: 0; top: 0; width: 80%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+.leo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%; -webkit-mask-image: linear-gradient(97deg, transparent 24%, rgba(0,0,0,.08) 33%, rgba(0,0,0,.3) 42%, rgba(0,0,0,.65) 51%, rgba(0,0,0,.92) 59%, #000 65%); mask-image: linear-gradient(97deg, transparent 24%, rgba(0,0,0,.08) 33%, rgba(0,0,0,.3) 42%, rgba(0,0,0,.65) 51%, rgba(0,0,0,.92) 59%, #000 65%); }
+.scene::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; background: linear-gradient(97deg, rgba(92,58,38,.95) 0%, rgba(92,58,38,.88) 32%, rgba(92,58,38,.42) 47%, rgba(92,58,38,.12) 58%, rgba(92,58,38,0) 66%); }
+
+.in { position: relative; z-index: 3; width: min(640px, 42vw); margin-left: 7vw; padding: 40px 0; }
+h1 { font-family: var(--f-bold); font-weight: 700; font-size: clamp(38px, 4.3vw, 74px); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+h1 sup { font-size: .36em; line-height: 0; vertical-align: 1.15em; letter-spacing: 0; }
+.hand { font-family: var(--f-script); font-size: clamp(66px, 7.4vw, 124px); line-height: 1.25; color: var(--champagne-gold); margin-top: .04em; }
+.hand span { display: inline-block; padding: .1em .15em; margin: 0 -.15em; }
+.say { font-family: var(--f-bold); font-weight: 600; font-size: clamp(27px, 2.3vw, 38px); line-height: 1.2; letter-spacing: -.015em; margin-top: 6px; }
+.text { font-size: 20px; line-height: 1.6; max-width: 25em; margin: 12px 0 30px; }
+.go { display: inline-block; padding: 24px 40px 20px; border-radius: 3px; background: var(--wtfu-red); color: var(--white); font-family: var(--f-bold); font-weight: 600; font-size: 21px; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .22s; }
+.go:hover { background: var(--dark-earth); }
+.go:active { transform: translateY(1px); }
+a:focus-visible { outline: 3px solid var(--champagne-gold); outline-offset: 4px; }
+
+/* the words come when the triangle has opened */
+.js .scene { opacity: 0; }
+.js .in > * { opacity: 0; }
+.js .in > :not(.hand) { transform: translateY(18px); }
+.js .hand span { clip-path: inset(-40% 100% -40% -5%); }
+.js .on .in > * { opacity: 1; transform: none; transition: opacity .7s, transform .8s cubic-bezier(.2, .7, .2, 1), background-color .22s; }
+.js .on .hand span { clip-path: inset(-40% -5% -40% -5%); transition: clip-path 1.5s .45s cubic-bezier(.45, .05, .4, 1); }
+.js .on .say { transition-delay: 1.2s; }
+.js .on .text { transition-delay: 1.45s; }
+.js .on .go { transition-delay: .3s, .3s, 0s; }
+
+/* Phone and tablet: the path behind the words, flowing into Leo below */
+@media (max-width: 60rem) {
+  .hero { display: block; }
+  .in { width: auto; max-width: 640px; margin: 0; padding: 52px 24px 119vw; }
+  h1 { font-size: clamp(34px, 10vw, 60px); }
+  .hand { font-size: clamp(60px, 18vw, 104px); }
+  .say { font-size: 25px; margin-top: 0; }
+  .text { font-size: 18px; line-height: 1.5; margin: 8px 0 22px; }
+  .path { width: 100%; height: calc(100% - 62vw); object-position: 45% 50%; }
+  .leo { object-position: 50% 100%; -webkit-mask-image: linear-gradient(0deg, #000 100vw, rgba(0,0,0,.5) 122vw, transparent 150vw); mask-image: linear-gradient(0deg, #000 100vw, rgba(0,0,0,.5) 122vw, transparent 150vw); }
+  .scene::after { background: linear-gradient(0deg, rgba(92,58,38,0) 98vw, rgba(92,58,38,.5) 118vw, rgba(92,58,38,.9) 146vw); }
+}
+@media (prefers-reduced-motion: reduce) { .js * { transition: none !important; } }
